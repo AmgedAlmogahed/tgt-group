@@ -2,6 +2,8 @@ import React from 'react';
 import { SectionId, Language, PageId } from '../types';
 import { Menu, X, FileText, ChevronRight, Globe, Lock } from 'lucide-react';
 import { useContent } from '../ContentContext';
+import logo from '../tgt.png';
+
 
 // --- Colors Constants ---
 // Primary: #11224E
@@ -17,9 +19,8 @@ export const SectionWrapper: React.FC<{
 }> = ({ id, className = '', children, dark = false }) => (
   <section
     id={id}
-    className={`w-full py-20 px-4 md:px-8 lg:px-16 scroll-mt-24 ${
-      dark ? 'bg-[#11224E] text-white' : 'bg-[#EEEEEE] text-[#11224E]'
-    } ${className}`}
+    className={`w-full py-40 px-4 md:px-8 lg:px-16 scroll-mt-30 ${dark ? 'bg-[#11224E] text-white' : 'bg-[#EEEEEE] text-[#11224E]'
+      } ${className}`}
   >
     <div className="max-w-7xl mx-auto">{children}</div>
   </section>
@@ -82,10 +83,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, setPage }) => {
   const handleNavClick = (targetPage?: PageId, targetId?: string) => {
     // 1. If we are staying on the same page, just scroll if ID is present
     if (targetPage === currentPage && targetId) {
-       const el = document.getElementById(targetId);
-       if (el) el.scrollIntoView({ behavior: 'smooth' });
-       setIsOpen(false);
-       return;
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      setIsOpen(false);
+      return;
     }
 
     // 2. If changing pages
@@ -106,8 +107,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, setPage }) => {
 
     // 3. Just an ID link (like contact which is everywhere)
     if (targetId) {
-       const el = document.getElementById(targetId);
-       if (el) el.scrollIntoView({ behavior: 'smooth' });
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
     setIsOpen(false);
   };
@@ -115,38 +116,39 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, setPage }) => {
   return (
     <nav className="fixed top-0 left-0 w-full z-50 bg-[#11224E] text-white shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="flex justify-between items-center h-24">
           <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => handleNavClick('home')}>
-            <span className="font-bold text-2xl tracking-widest border-2 border-white px-3 py-1">
-              TGT GROUP
-            </span>
+            <img
+              src={logo}
+              alt="TGT Group"
+              className="h-20 w-auto object-contain brightness-0 invert"
+            />
           </div>
-          
+
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <button
                 key={link.label}
                 onClick={() => handleNavClick(link.page, link.id)}
-                className={`text-sm uppercase tracking-wider hover:text-[#F87B1B] transition-colors cursor-pointer bg-transparent border-none ${
-                  link.page === currentPage && !link.id ? 'text-[#F87B1B] font-bold' : 'text-white'
-                }`}
+                className={`text-sm uppercase tracking-wider hover:text-[#F87B1B] transition-colors cursor-pointer bg-transparent border-none ${link.page === currentPage && !link.id ? 'text-[#F87B1B] font-bold' : 'text-white'
+                  }`}
               >
                 {link.label}
               </button>
             ))}
-            
+
             {/* Language Switcher Desktop */}
             <div className="flex items-center ml-4 border-l border-gray-600 pl-4 space-x-2">
               <Globe size={18} className="text-[#F87B1B]" />
-              <button 
-                onClick={() => setLang('nl')} 
+              <button
+                onClick={() => setLang('nl')}
                 className={`text-xs font-bold ${lang === 'nl' ? 'text-white underline' : 'text-gray-400 hover:text-white'}`}
               >
                 NL
               </button>
               <span className="text-gray-500">|</span>
-              <button 
-                onClick={() => setLang('en')} 
+              <button
+                onClick={() => setLang('en')}
                 className={`text-xs font-bold ${lang === 'en' ? 'text-white underline' : 'text-gray-400 hover:text-white'}`}
               >
                 EN
@@ -157,15 +159,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, setPage }) => {
           <div className="md:hidden flex items-center">
             {/* Language Switcher Mobile */}
             <div className="flex items-center mr-6 space-x-2">
-               <button 
-                onClick={() => setLang('nl')} 
+              <button
+                onClick={() => setLang('nl')}
                 className={`text-xs font-bold ${lang === 'nl' ? 'text-[#F87B1B]' : 'text-gray-300'}`}
               >
                 NL
               </button>
               <span className="text-gray-500">|</span>
-              <button 
-                onClick={() => setLang('en')} 
+              <button
+                onClick={() => setLang('en')}
                 className={`text-xs font-bold ${lang === 'en' ? 'text-[#F87B1B]' : 'text-gray-300'}`}
               >
                 EN
@@ -186,15 +188,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, setPage }) => {
       {isOpen && (
         <div className="md:hidden bg-[#0d1b3e] px-4 pt-2 pb-6 space-y-2 border-t border-gray-700">
           {navLinks.map((link) => (
-             <button
-                key={link.label}
-                onClick={() => handleNavClick(link.page, link.id)}
-                className={`block w-full text-left px-3 py-3 text-base font-medium hover:bg-[#11224E] hover:text-[#F87B1B] cursor-pointer bg-transparent border-none ${
-                  link.page === currentPage && !link.id ? 'text-[#F87B1B]' : 'text-white'
+            <button
+              key={link.label}
+              onClick={() => handleNavClick(link.page, link.id)}
+              className={`block w-full text-left px-3 py-3 text-base font-medium hover:bg-[#11224E] hover:text-[#F87B1B] cursor-pointer bg-transparent border-none ${link.page === currentPage && !link.id ? 'text-[#F87B1B]' : 'text-white'
                 }`}
-              >
-                {link.label}
-              </button>
+            >
+              {link.label}
+            </button>
           ))}
         </div>
       )}
@@ -209,14 +210,19 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ setPage }) => {
   const { content } = useContent();
   const t = content.footer;
-  
+
   return (
     <footer className="bg-[#11224E] text-gray-300 py-16 border-t-4 border-[#F87B1B]">
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12">
-        
+
         {/* Column 1: Company Info */}
         <div>
-          <h3 className="text-white text-lg font-bold uppercase tracking-wider mb-6">{t.company}</h3>
+          <img
+            src={logo}
+            alt="TGT Group"
+            className="h-24 w-auto object-contain brightness-0 invert mb-6"
+          />
+          <h3 className="text-white text-lg font-bold uppercase tracking-wider mb-2">{t.company}</h3>
           <p className="mb-2">{t.desc}</p>
           <div className="mt-6 space-y-2 text-sm">
             <div className="flex items-center"><FileText size={16} className="mr-2 text-[#F87B1B]" /> KvK: 12345678</div>
@@ -251,8 +257,8 @@ export const Footer: React.FC<FooterProps> = ({ setPage }) => {
       </div>
       <div className="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
         <p>&copy; {new Date().getFullYear()} TGT Group. {t.rights}</p>
-        <button 
-          onClick={() => setPage('admin')} 
+        <button
+          onClick={() => setPage('admin')}
           className="flex items-center gap-1 mt-4 md:mt-0 hover:text-white transition-colors"
         >
           <Lock size={12} /> Admin
