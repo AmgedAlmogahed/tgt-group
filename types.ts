@@ -1,6 +1,6 @@
 export type Language = 'nl' | 'en';
 
-export type PageId = 'home' | 'traffic' | 'cleaning' | 'admin';
+export type PageId = 'home' | 'traffic' | 'cleaning' | 'admin' | 'under-construction';
 
 export interface NavItem {
   label: string;

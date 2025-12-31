@@ -3,12 +3,13 @@ import { Navbar, Footer, SectionWrapper, SectionTitle, Button, CheckItem } from 
 import { PageId } from './types';
 import { ContentProvider, useContent } from './ContentContext';
 import { AdminPanel } from './components/AdminPanel';
-import { 
-  ShieldCheck, 
-  Users, 
-  Clock, 
-  Award, 
-  Briefcase, 
+import { UnderConstruction } from './components/UnderConstruction';
+import {
+  ShieldCheck,
+  Users,
+  Clock,
+  Award,
+  Briefcase,
   Mail,
   Phone,
   MapPin,
@@ -20,7 +21,8 @@ import {
 } from 'lucide-react';
 
 const AppContent: React.FC = () => {
-  const [currentPage, setPage] = useState<PageId>('home');
+  //Redirect all to under construction by default
+  const [currentPage, setPage] = useState<PageId>('under-construction');
   const { content } = useContent();
 
   // Map icons to list indices locally
@@ -32,7 +34,7 @@ const AppContent: React.FC = () => {
     const el = document.getElementById('contact');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
-  
+
   const scrollToContent = () => {
     // Scroll to the next section (Section 2)
     const el = document.getElementById('divisions');
@@ -48,15 +50,19 @@ const AppContent: React.FC = () => {
     return <AdminPanel setPage={setPage} />;
   }
 
+  if (currentPage === 'under-construction') {
+    return <UnderConstruction />;
+  }
+
   const renderHome = () => (
     <>
       {/* --- SECTION 1: Company Overview (Hero) - Full Image Background --- */}
       <div className="relative w-full h-[90vh] min-h-[600px] flex items-center bg-[#11224E]">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <img 
-            src={content.images.homeHero} 
-            alt="Dutch Infrastructure" 
+          <img
+            src={content.images.homeHero}
+            alt="Dutch Infrastructure"
             className="w-full h-full object-cover"
           />
           {/* Gradient Overlay: Solid on left, fading to transparent on right */}
@@ -73,7 +79,7 @@ const AppContent: React.FC = () => {
               {content.home.title}
             </h1>
             <p className="text-xl md:text-2xl text-[#CBD99B] font-medium mb-8">
-               {content.home.subtitle}
+              {content.home.subtitle}
             </p>
             <div className="prose prose-lg text-gray-200 mb-10 border-l-4 border-[#F87B1B] pl-6">
               <p className="mb-4 font-medium text-lg md:text-xl leading-relaxed">
@@ -83,24 +89,24 @@ const AppContent: React.FC = () => {
                 {content.home.description2}
               </p>
             </div>
-            
+
             <div className="flex flex-col sm:flex-row gap-4">
-               <Button onClick={scrollToContact} className="shadow-lg transform hover:-translate-y-1 transition-all text-base py-4 px-8">
-                 {content.home.ctaPrimary}
-               </Button>
-               <button 
-                  onClick={scrollToContact} 
-                  className="px-8 py-3 font-bold text-sm uppercase tracking-wide transition-all duration-200 border-2 border-white text-white hover:bg-white hover:text-[#11224E]"
-                >
-                  {content.home.ctaSecondary}
-               </button>
+              <Button onClick={scrollToContact} className="shadow-lg transform hover:-translate-y-1 transition-all text-base py-4 px-8">
+                {content.home.ctaPrimary}
+              </Button>
+              <button
+                onClick={scrollToContact}
+                className="px-8 py-3 font-bold text-sm uppercase tracking-wide transition-all duration-200 border-2 border-white text-white hover:bg-white hover:text-[#11224E]"
+              >
+                {content.home.ctaSecondary}
+              </button>
             </div>
           </div>
         </div>
-        
+
         {/* Scroll Indicator */}
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce cursor-pointer opacity-80 hover:opacity-100" onClick={scrollToContent}>
-            <ChevronDown size={32} />
+          <ChevronDown size={32} />
         </div>
       </div>
 
@@ -108,13 +114,13 @@ const AppContent: React.FC = () => {
       <div id="divisions" className="bg-white py-20 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            
+
             {/* Card 1: TGT Verkeer */}
             <div className="group bg-[#EEEEEE] p-0 shadow-sm hover:shadow-xl transition-all duration-300 border-t-4 border-[#11224E] transform hover:-translate-y-1">
               <div className="h-64 overflow-hidden relative">
-                <img 
+                <img
                   src={content.images.trafficCard}
-                  alt="Verkeersmanagement" 
+                  alt="Verkeersmanagement"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale opacity-90 group-hover:opacity-100 group-hover:grayscale-0"
                 />
                 <div className="absolute inset-0 bg-[#11224E] bg-opacity-10 transition-opacity group-hover:bg-opacity-0"></div>
@@ -124,7 +130,7 @@ const AppContent: React.FC = () => {
                 <p className="text-gray-700 leading-relaxed min-h-[5rem]">
                   {content.divisions.traffic.desc}
                 </p>
-                <button 
+                <button
                   onClick={() => setPage('traffic')}
                   className="inline-block mt-6 text-[#F87B1B] font-bold uppercase text-sm tracking-wider hover:underline bg-transparent border-none p-0 cursor-pointer"
                 >
@@ -136,9 +142,9 @@ const AppContent: React.FC = () => {
             {/* Card 2: TGT Clean Services */}
             <div className="group bg-[#EEEEEE] p-0 shadow-sm hover:shadow-xl transition-all duration-300 border-t-4 border-[#11224E] transform hover:-translate-y-1">
               <div className="h-64 overflow-hidden relative">
-                 <img 
+                <img
                   src={content.images.cleaningCard}
-                  alt="Schoonmaakdiensten" 
+                  alt="Schoonmaakdiensten"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale opacity-90 group-hover:opacity-100 group-hover:grayscale-0"
                 />
                 <div className="absolute inset-0 bg-[#11224E] bg-opacity-10 transition-opacity group-hover:bg-opacity-0"></div>
@@ -148,7 +154,7 @@ const AppContent: React.FC = () => {
                 <p className="text-gray-700 leading-relaxed min-h-[5rem]">
                   {content.divisions.cleaning.desc}
                 </p>
-                <button 
+                <button
                   onClick={() => setPage('cleaning')}
                   className="inline-block mt-6 text-[#F87B1B] font-bold uppercase text-sm tracking-wider hover:underline bg-transparent border-none p-0 cursor-pointer"
                 >
@@ -181,91 +187,91 @@ const AppContent: React.FC = () => {
 
       {/* --- SECTION 4: Methodology (Werkwijze) --- */}
       <SectionWrapper id="werkwijze" dark>
-          <SectionTitle title={content.method.title} light subtitle={content.method.subtitle} />
-          
-          <div className="mt-16 relative max-w-4xl mx-auto">
-            {/* Vertical Line */}
-            <div className="absolute left-8 lg:left-1/2 top-0 bottom-0 w-1 bg-[#2a3c69] transform lg:-translate-x-1/2"></div>
+        <SectionTitle title={content.method.title} light subtitle={content.method.subtitle} />
 
-            <div className="space-y-12">
-              {content.method.steps.map((item, index) => {
-                const Icon = methodIcons[index] || ClipboardList;
-                return (
-                  <div key={index} className={`relative flex items-center lg:justify-between ${index % 2 === 0 ? 'flex-row' : 'flex-row lg:flex-row-reverse'}`}>
-                    
-                    {/* Icon Bubble */}
-                    <div className="absolute left-0 lg:left-1/2 w-16 h-16 bg-[#11224E] border-4 border-[#CBD99B] rounded-full flex items-center justify-center z-10 transform lg:-translate-x-1/2 shadow-lg">
-                      <Icon className="text-[#CBD99B]" size={28} />
-                    </div>
+        <div className="mt-16 relative max-w-4xl mx-auto">
+          {/* Vertical Line */}
+          <div className="absolute left-8 lg:left-1/2 top-0 bottom-0 w-1 bg-[#2a3c69] transform lg:-translate-x-1/2"></div>
 
-                    {/* Content Box */}
-                    <div className="ml-24 lg:ml-0 lg:w-[45%] bg-[#1a2c5b] p-6 rounded-sm shadow-lg border-l-4 border-[#CBD99B] hover:bg-[#1f3366] transition-colors">
-                      <span className="text-[#F87B1B] text-xs font-bold uppercase tracking-widest mb-1 block">Stap {index + 1}</span>
-                      <h3 className="text-white text-xl font-bold">{item.title}</h3>
-                      <p className="text-gray-400 mt-2">{item.desc}</p>
-                    </div>
+          <div className="space-y-12">
+            {content.method.steps.map((item, index) => {
+              const Icon = methodIcons[index] || ClipboardList;
+              return (
+                <div key={index} className={`relative flex items-center lg:justify-between ${index % 2 === 0 ? 'flex-row' : 'flex-row lg:flex-row-reverse'}`}>
 
-                    {/* Spacer for alternate side */}
-                    <div className="hidden lg:block lg:w-[45%]"></div>
+                  {/* Icon Bubble */}
+                  <div className="absolute left-0 lg:left-1/2 w-16 h-16 bg-[#11224E] border-4 border-[#CBD99B] rounded-full flex items-center justify-center z-10 transform lg:-translate-x-1/2 shadow-lg">
+                    <Icon className="text-[#CBD99B]" size={28} />
                   </div>
-                );
-              })}
-            </div>
+
+                  {/* Content Box */}
+                  <div className="ml-24 lg:ml-0 lg:w-[45%] bg-[#1a2c5b] p-6 rounded-sm shadow-lg border-l-4 border-[#CBD99B] hover:bg-[#1f3366] transition-colors">
+                    <span className="text-[#F87B1B] text-xs font-bold uppercase tracking-widest mb-1 block">Stap {index + 1}</span>
+                    <h3 className="text-white text-xl font-bold">{item.title}</h3>
+                    <p className="text-gray-400 mt-2">{item.desc}</p>
+                  </div>
+
+                  {/* Spacer for alternate side */}
+                  <div className="hidden lg:block lg:w-[45%]"></div>
+                </div>
+              );
+            })}
           </div>
-        </SectionWrapper>
+        </div>
+      </SectionWrapper>
 
       {/* --- SECTION 5: Rates (Tarieven) --- */}
       <SectionWrapper id="tarieven">
-           <SectionTitle title={content.rates.title} />
+        <SectionTitle title={content.rates.title} />
 
-           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-             {/* Verkeer Pricing */}
-             <div className="bg-white p-8 shadow-sm border-t-8 border-[#F87B1B]">
-                <div className="flex items-center mb-6">
-                   <HardHat className="text-[#11224E] mr-3" size={28} />
-                   <h3 className="text-2xl font-bold text-[#11224E]">{content.rates.traffic.title}</h3>
-                </div>
-                <div className="bg-[#EEEEEE] p-6 rounded text-center">
-                  <p className="text-lg font-medium text-gray-700">{content.rates.traffic.price}</p>
-                  <p className="text-sm text-gray-500 mt-2">{content.rates.traffic.sub}</p>
-                </div>
-             </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          {/* Verkeer Pricing */}
+          <div className="bg-white p-8 shadow-sm border-t-8 border-[#F87B1B]">
+            <div className="flex items-center mb-6">
+              <HardHat className="text-[#11224E] mr-3" size={28} />
+              <h3 className="text-2xl font-bold text-[#11224E]">{content.rates.traffic.title}</h3>
+            </div>
+            <div className="bg-[#EEEEEE] p-6 rounded text-center">
+              <p className="text-lg font-medium text-gray-700">{content.rates.traffic.price}</p>
+              <p className="text-sm text-gray-500 mt-2">{content.rates.traffic.sub}</p>
+            </div>
+          </div>
 
-             {/* Schoonmaak Pricing */}
-             <div className="bg-white p-8 shadow-sm border-t-8 border-[#11224E]">
-                <div className="flex items-center mb-6">
-                   <Settings className="text-[#F87B1B] mr-3" size={28} />
-                   <h3 className="text-2xl font-bold text-[#11224E]">{content.rates.cleaning.title}</h3>
-                </div>
-                <ul className="space-y-4">
-                  {content.rates.cleaning.items.map((item, i) => (
-                    <li key={i} className="flex justify-between items-center border-b border-gray-100 pb-2 last:border-0">
-                      <span className="text-gray-700">{item.l}</span>
-                      <span className="font-bold text-[#11224E]">{item.p}</span>
-                    </li>
-                  ))}
-                </ul>
-             </div>
-           </div>
+          {/* Schoonmaak Pricing */}
+          <div className="bg-white p-8 shadow-sm border-t-8 border-[#11224E]">
+            <div className="flex items-center mb-6">
+              <Settings className="text-[#F87B1B] mr-3" size={28} />
+              <h3 className="text-2xl font-bold text-[#11224E]">{content.rates.cleaning.title}</h3>
+            </div>
+            <ul className="space-y-4">
+              {content.rates.cleaning.items.map((item, i) => (
+                <li key={i} className="flex justify-between items-center border-b border-gray-100 pb-2 last:border-0">
+                  <span className="text-gray-700">{item.l}</span>
+                  <span className="font-bold text-[#11224E]">{item.p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
-           <div className="text-center mt-12">
-             <p className="text-gray-500 italic text-sm border px-4 py-2 inline-block rounded border-gray-300">
-               {content.rates.disclaimer}
-             </p>
-           </div>
-        </SectionWrapper>
+        <div className="text-center mt-12">
+          <p className="text-gray-500 italic text-sm border px-4 py-2 inline-block rounded border-gray-300">
+            {content.rates.disclaimer}
+          </p>
+        </div>
+      </SectionWrapper>
 
       {/* --- SECTION 6: CTA --- */}
       <div className="bg-[#CBD99B] py-16 text-center">
         <div className="max-w-4xl mx-auto px-4">
-           <div className="flex flex-col sm:flex-row justify-center gap-6">
-             <Button onClick={scrollToContact} className="shadow-lg transform hover:-translate-y-1 transition-all">
-               {content.home.ctaPrimary}
-             </Button>
-             <Button variant="outline" onClick={scrollToContact} className="bg-transparent border-[#11224E] text-[#11224E] hover:bg-[#11224E] hover:text-white shadow-lg transform hover:-translate-y-1 transition-all">
-               {content.home.ctaSecondary}
-             </Button>
-           </div>
+          <div className="flex flex-col sm:flex-row justify-center gap-6">
+            <Button onClick={scrollToContact} className="shadow-lg transform hover:-translate-y-1 transition-all">
+              {content.home.ctaPrimary}
+            </Button>
+            <Button variant="outline" onClick={scrollToContact} className="bg-transparent border-[#11224E] text-[#11224E] hover:bg-[#11224E] hover:text-white shadow-lg transform hover:-translate-y-1 transition-all">
+              {content.home.ctaSecondary}
+            </Button>
+          </div>
         </div>
       </div>
     </>
@@ -275,87 +281,87 @@ const AppContent: React.FC = () => {
     <>
       {/* 1. Hero Section (Updated to Full Screen) */}
       <div className="relative w-full h-[80vh] min-h-[500px] flex items-center bg-[#11224E]">
-         {/* Background Image */}
-         <div className="absolute inset-0 z-0">
-           <img 
-             src={content.images.trafficHero} 
-             alt="Traffic Management Hero" 
-             className="w-full h-full object-cover"
-           />
-           {/* Gradient Overlay */}
-           <div className="absolute inset-0 bg-gradient-to-r from-[#11224E] via-[#11224E]/85 to-transparent"></div>
-         </div>
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src={content.images.trafficHero}
+            alt="Traffic Management Hero"
+            className="w-full h-full object-cover"
+          />
+          {/* Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#11224E] via-[#11224E]/85 to-transparent"></div>
+        </div>
 
-         {/* Content */}
-         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 lg:px-16 w-full">
-            <div className="max-w-3xl animate-fade-in-up">
-              <div className="flex items-center mb-6">
-                 <div className="p-3 bg-[#F87B1B] rounded-sm mr-4 shadow-lg border border-[#F87B1B]">
-                     <HardHat className="text-white" size={32} />
-                 </div>
-                 <span className="text-[#F87B1B] font-bold tracking-widest uppercase text-sm bg-[#11224E]/80 px-3 py-1 rounded">TGT Group</span>
+        {/* Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 lg:px-16 w-full">
+          <div className="max-w-3xl animate-fade-in-up">
+            <div className="flex items-center mb-6">
+              <div className="p-3 bg-[#F87B1B] rounded-sm mr-4 shadow-lg border border-[#F87B1B]">
+                <HardHat className="text-white" size={32} />
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-sm">
-                {content.trafficPage.heroTitle}
-              </h1>
-              <p className="text-xl text-gray-200 font-medium mb-8 leading-relaxed max-w-2xl border-l-4 border-[#F87B1B] pl-6">
-                {content.trafficPage.heroDesc}
-              </p>
-              <Button onClick={scrollToContact} className="shadow-lg hover:shadow-xl">
-                {content.home.ctaPrimary}
-              </Button>
+              <span className="text-[#F87B1B] font-bold tracking-widest uppercase text-sm bg-[#11224E]/80 px-3 py-1 rounded">TGT Group</span>
             </div>
-         </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-sm">
+              {content.trafficPage.heroTitle}
+            </h1>
+            <p className="text-xl text-gray-200 font-medium mb-8 leading-relaxed max-w-2xl border-l-4 border-[#F87B1B] pl-6">
+              {content.trafficPage.heroDesc}
+            </p>
+            <Button onClick={scrollToContact} className="shadow-lg hover:shadow-xl">
+              {content.home.ctaPrimary}
+            </Button>
+          </div>
+        </div>
       </div>
 
       {/* 2. Services (Expanded) */}
       <div className="bg-white py-20">
-         <SectionWrapper>
-           <SectionTitle title={content.trafficPage.servicesTitle} />
-           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {content.trafficPage.services.map((item, idx) => (
-                <div key={idx} className="bg-[#EEEEEE] p-6 border-t-4 border-[#11224E]">
-                   <h4 className="font-bold text-[#11224E] mb-2">{item.title}</h4>
-                   <p className="text-sm text-gray-700">{item.desc}</p>
-                </div>
-              ))}
-           </div>
-         </SectionWrapper>
+        <SectionWrapper>
+          <SectionTitle title={content.trafficPage.servicesTitle} />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {content.trafficPage.services.map((item, idx) => (
+              <div key={idx} className="bg-[#EEEEEE] p-6 border-t-4 border-[#11224E]">
+                <h4 className="font-bold text-[#11224E] mb-2">{item.title}</h4>
+                <p className="text-sm text-gray-700">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </SectionWrapper>
       </div>
 
       {/* 3. Compliance */}
       <SectionWrapper dark>
-         <div className="max-w-3xl mx-auto text-center">
-            <ShieldCheck size={48} className="text-[#F87B1B] mx-auto mb-6" />
-            <h3 className="text-2xl font-bold text-white mb-6 uppercase tracking-wider">{content.trafficPage.complianceTitle}</h3>
-            <p className="text-xl text-gray-300 italic leading-relaxed">
-              {content.trafficPage.complianceText}
-            </p>
-         </div>
+        <div className="max-w-3xl mx-auto text-center">
+          <ShieldCheck size={48} className="text-[#F87B1B] mx-auto mb-6" />
+          <h3 className="text-2xl font-bold text-white mb-6 uppercase tracking-wider">{content.trafficPage.complianceTitle}</h3>
+          <p className="text-xl text-gray-300 italic leading-relaxed">
+            {content.trafficPage.complianceText}
+          </p>
+        </div>
       </SectionWrapper>
 
       {/* 4. Work in Practice (Visuals) */}
       <SectionWrapper>
-         <SectionTitle title={content.trafficPage.galleryTitle} />
-         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-             <img src="https://images.unsplash.com/photo-1584279471375-359ae9767290?q=80&w=800&auto=format&fit=crop" alt="Work Context 1" className="w-full h-64 object-cover rounded-sm hover:opacity-90 transition-opacity" />
-             <img src="https://images.unsplash.com/photo-1552063989-563b0a708eb1?q=80&w=800&auto=format&fit=crop" alt="Work Context 2" className="w-full h-64 object-cover rounded-sm hover:opacity-90 transition-opacity" />
-             <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=800&auto=format&fit=crop" alt="Work Context 3" className="w-full h-64 object-cover rounded-sm hover:opacity-90 transition-opacity" />
-             <img src="https://images.unsplash.com/photo-1455459182396-ae46100617cb?q=80&w=800&auto=format&fit=crop" alt="Work Context 4" className="w-full h-64 object-cover rounded-sm hover:opacity-90 transition-opacity" />
-         </div>
+        <SectionTitle title={content.trafficPage.galleryTitle} />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <img src="https://images.unsplash.com/photo-1584279471375-359ae9767290?q=80&w=800&auto=format&fit=crop" alt="Work Context 1" className="w-full h-64 object-cover rounded-sm hover:opacity-90 transition-opacity" />
+          <img src="https://images.unsplash.com/photo-1552063989-563b0a708eb1?q=80&w=800&auto=format&fit=crop" alt="Work Context 2" className="w-full h-64 object-cover rounded-sm hover:opacity-90 transition-opacity" />
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=800&auto=format&fit=crop" alt="Work Context 3" className="w-full h-64 object-cover rounded-sm hover:opacity-90 transition-opacity" />
+          <img src="https://images.unsplash.com/photo-1455459182396-ae46100617cb?q=80&w=800&auto=format&fit=crop" alt="Work Context 4" className="w-full h-64 object-cover rounded-sm hover:opacity-90 transition-opacity" />
+        </div>
       </SectionWrapper>
 
       {/* 5. Targets */}
       <div className="bg-[#11224E] text-white py-16">
         <SectionWrapper className="bg-transparent" dark>
-           <h3 className="text-xl font-bold uppercase tracking-wider mb-8 border-b border-[#F87B1B] inline-block pb-2">{content.trafficPage.targetsTitle}</h3>
-           <div className="flex flex-wrap gap-4">
-              {content.trafficPage.targets.map(t => (
-                 <span key={t} className="bg-white text-[#11224E] px-6 py-3 font-bold rounded-sm shadow-lg">
-                   {t}
-                 </span>
-              ))}
-           </div>
+          <h3 className="text-xl font-bold uppercase tracking-wider mb-8 border-b border-[#F87B1B] inline-block pb-2">{content.trafficPage.targetsTitle}</h3>
+          <div className="flex flex-wrap gap-4">
+            {content.trafficPage.targets.map(t => (
+              <span key={t} className="bg-white text-[#11224E] px-6 py-3 font-bold rounded-sm shadow-lg">
+                {t}
+              </span>
+            ))}
+          </div>
         </SectionWrapper>
       </div>
     </>
@@ -365,80 +371,80 @@ const AppContent: React.FC = () => {
     <>
       {/* 1. Hero Section (Updated to Full Screen) */}
       <div className="relative w-full h-[80vh] min-h-[500px] flex items-center bg-[#11224E]">
-         {/* Background Image */}
-         <div className="absolute inset-0 z-0">
-           <img 
-             src={content.images.cleaningHero} 
-             alt="Cleaning Services Hero" 
-             className="w-full h-full object-cover"
-           />
-           {/* Gradient Overlay */}
-           <div className="absolute inset-0 bg-gradient-to-r from-[#11224E] via-[#11224E]/85 to-transparent"></div>
-         </div>
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src={content.images.cleaningHero}
+            alt="Cleaning Services Hero"
+            className="w-full h-full object-cover"
+          />
+          {/* Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#11224E] via-[#11224E]/85 to-transparent"></div>
+        </div>
 
-         {/* Content */}
-         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 lg:px-16 w-full">
-            <div className="max-w-3xl animate-fade-in-up">
-              <div className="flex items-center mb-6">
-                 <div className="p-3 bg-[#F87B1B] rounded-sm mr-4 shadow-lg border border-[#F87B1B]">
-                     <Settings className="text-white" size={32} />
-                 </div>
-                 <span className="text-[#F87B1B] font-bold tracking-widest uppercase text-sm bg-[#11224E]/80 px-3 py-1 rounded">TGT Group</span>
+        {/* Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 lg:px-16 w-full">
+          <div className="max-w-3xl animate-fade-in-up">
+            <div className="flex items-center mb-6">
+              <div className="p-3 bg-[#F87B1B] rounded-sm mr-4 shadow-lg border border-[#F87B1B]">
+                <Settings className="text-white" size={32} />
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-sm">
-                {content.cleaningPage.heroTitle}
-              </h1>
-              <p className="text-xl text-gray-200 font-medium mb-8 leading-relaxed max-w-2xl border-l-4 border-[#F87B1B] pl-6">
-                {content.cleaningPage.heroDesc}
-              </p>
-              <Button onClick={scrollToContact} className="shadow-lg hover:shadow-xl">
-                {content.home.ctaPrimary}
-              </Button>
+              <span className="text-[#F87B1B] font-bold tracking-widest uppercase text-sm bg-[#11224E]/80 px-3 py-1 rounded">TGT Group</span>
             </div>
-         </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-sm">
+              {content.cleaningPage.heroTitle}
+            </h1>
+            <p className="text-xl text-gray-200 font-medium mb-8 leading-relaxed max-w-2xl border-l-4 border-[#F87B1B] pl-6">
+              {content.cleaningPage.heroDesc}
+            </p>
+            <Button onClick={scrollToContact} className="shadow-lg hover:shadow-xl">
+              {content.home.ctaPrimary}
+            </Button>
+          </div>
+        </div>
       </div>
 
       {/* 2. Services (Expanded) */}
       <div className="bg-white py-20">
-         <SectionWrapper>
-           <SectionTitle title={content.cleaningPage.servicesTitle} />
-           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
-              {content.cleaningPage.services.map((item, idx) => (
-                <div key={idx} className="flex items-start border-b border-gray-100 pb-4">
-                   <div className="w-2 h-2 bg-[#CBD99B] rounded-full mt-2 mr-4 flex-shrink-0"></div>
-                   <div>
-                      <h4 className="font-bold text-[#11224E]">{item.title}</h4>
-                      <p className="text-sm text-gray-600">{item.desc}</p>
-                   </div>
+        <SectionWrapper>
+          <SectionTitle title={content.cleaningPage.servicesTitle} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+            {content.cleaningPage.services.map((item, idx) => (
+              <div key={idx} className="flex items-start border-b border-gray-100 pb-4">
+                <div className="w-2 h-2 bg-[#CBD99B] rounded-full mt-2 mr-4 flex-shrink-0"></div>
+                <div>
+                  <h4 className="font-bold text-[#11224E]">{item.title}</h4>
+                  <p className="text-sm text-gray-600">{item.desc}</p>
                 </div>
-              ))}
-           </div>
-         </SectionWrapper>
+              </div>
+            ))}
+          </div>
+        </SectionWrapper>
       </div>
 
-       {/* 3. Work in Practice (Visuals) */}
+      {/* 3. Work in Practice (Visuals) */}
       <SectionWrapper dark>
-         <SectionTitle title={content.cleaningPage.galleryTitle} light />
-         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-             <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop" alt="Cleaning Context 1" className="w-full h-64 object-cover rounded-sm opacity-90 hover:opacity-100 transition-opacity" />
-             <img src="https://images.unsplash.com/photo-1527697361188-7880b5b9a61e?q=80&w=800&auto=format&fit=crop" alt="Cleaning Context 2" className="w-full h-64 object-cover rounded-sm opacity-90 hover:opacity-100 transition-opacity" />
-             <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=800&auto=format&fit=crop" alt="Cleaning Context 3" className="w-full h-64 object-cover rounded-sm opacity-90 hover:opacity-100 transition-opacity" />
-             <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?q=80&w=800&auto=format&fit=crop" alt="Cleaning Context 4" className="w-full h-64 object-cover rounded-sm opacity-90 hover:opacity-100 transition-opacity" />
-         </div>
+        <SectionTitle title={content.cleaningPage.galleryTitle} light />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop" alt="Cleaning Context 1" className="w-full h-64 object-cover rounded-sm opacity-90 hover:opacity-100 transition-opacity" />
+          <img src="https://images.unsplash.com/photo-1527697361188-7880b5b9a61e?q=80&w=800&auto=format&fit=crop" alt="Cleaning Context 2" className="w-full h-64 object-cover rounded-sm opacity-90 hover:opacity-100 transition-opacity" />
+          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=800&auto=format&fit=crop" alt="Cleaning Context 3" className="w-full h-64 object-cover rounded-sm opacity-90 hover:opacity-100 transition-opacity" />
+          <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?q=80&w=800&auto=format&fit=crop" alt="Cleaning Context 4" className="w-full h-64 object-cover rounded-sm opacity-90 hover:opacity-100 transition-opacity" />
+        </div>
       </SectionWrapper>
 
       {/* 4. Targets */}
       <div className="bg-[#CBD99B] py-16">
         <SectionWrapper className="bg-transparent">
-           <h3 className="text-xl font-bold uppercase tracking-wider mb-8 text-[#11224E]">{content.cleaningPage.targetsTitle}</h3>
-           <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {content.cleaningPage.targets.map(t => (
-                 <li key={t} className="flex items-center text-[#11224E] font-bold">
-                   <span className="w-4 h-1 bg-[#11224E] mr-3"></span>
-                   {t}
-                 </li>
-              ))}
-           </ul>
+          <h3 className="text-xl font-bold uppercase tracking-wider mb-8 text-[#11224E]">{content.cleaningPage.targetsTitle}</h3>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {content.cleaningPage.targets.map(t => (
+              <li key={t} className="flex items-center text-[#11224E] font-bold">
+                <span className="w-4 h-1 bg-[#11224E] mr-3"></span>
+                {t}
+              </li>
+            ))}
+          </ul>
         </SectionWrapper>
       </div>
     </>
@@ -459,7 +465,7 @@ const AppContent: React.FC = () => {
         <div className="bg-[#11224E] text-white">
           <SectionWrapper id="contact" dark className="bg-transparent">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-              
+
               <div>
                 <SectionTitle title={content.contact.title} light />
                 <p className="text-gray-300 mb-8 text-lg">
@@ -471,14 +477,14 @@ const AppContent: React.FC = () => {
                     <MapPin className="text-[#F87B1B] mt-1 mr-4" size={24} />
                     <div>
                       <h4 className="font-bold text-white uppercase tracking-wider">{content.contact.labels.address}</h4>
-                      <p className="text-gray-300">Industrieweg 101<br/>1234 AB, Stad</p>
+                      <p className="text-gray-300">Industrieweg 101<br />1234 AB, Stad</p>
                     </div>
                   </div>
                   <div className="flex items-start">
                     <Phone className="text-[#F87B1B] mt-1 mr-4" size={24} />
                     <div>
                       <h4 className="font-bold text-white uppercase tracking-wider">{content.contact.labels.phone}</h4>
-                      <p className="text-gray-300">+31 (0)12 345 67 89</p>
+                      <p className="text-gray-300">+3168606118</p>
                     </div>
                   </div>
                   <div className="flex items-start">
