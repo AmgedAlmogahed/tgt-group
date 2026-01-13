@@ -14,6 +14,18 @@ export const initialTranslations = {
       cleaningCard: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop',
       trafficHero: 'https://images.unsplash.com/photo-1621905251189-fc015acafd31?q=80&w=1600&auto=format&fit=crop',
       cleaningHero: 'https://images.unsplash.com/photo-1584622050111-993a426fbf0a?q=80&w=1600&auto=format&fit=crop',
+      trafficGallery: [
+        'https://images.unsplash.com/photo-1584279471375-359ae9767290?q=80&w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1552063989-563b0a708eb1?q=80&w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1455459182396-ae46100617cb?q=80&w=800&auto=format&fit=crop'
+      ],
+      cleaningGallery: [
+        'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1527697361188-7880b5b9a61e?q=80&w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1563453392212-326f5e854473?q=80&w=800&auto=format&fit=crop'
+      ]
     },
     home: {
       tag: 'Professionele Dienstverlening',
@@ -149,6 +161,18 @@ export const initialTranslations = {
       cleaningCard: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop',
       trafficHero: 'https://images.unsplash.com/photo-1621905251189-fc015acafd31?q=80&w=1600&auto=format&fit=crop',
       cleaningHero: 'https://images.unsplash.com/photo-1584622050111-993a426fbf0a?q=80&w=1600&auto=format&fit=crop',
+      trafficGallery: [
+        'https://images.unsplash.com/photo-1584279471375-359ae9767290?q=80&w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1552063989-563b0a708eb1?q=80&w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1455459182396-ae46100617cb?q=80&w=800&auto=format&fit=crop'
+      ],
+      cleaningGallery: [
+        'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1527697361188-7880b5b9a61e?q=80&w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1563453392212-326f5e854473?q=80&w=800&auto=format&fit=crop'
+      ]
     },
     home: {
       tag: 'Professional Services',

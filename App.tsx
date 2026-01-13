@@ -344,10 +344,14 @@ const AppContent: React.FC = () => {
       <SectionWrapper>
         <SectionTitle title={content.trafficPage.galleryTitle} />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <img src="https://images.unsplash.com/photo-1584279471375-359ae9767290?q=80&w=800&auto=format&fit=crop" alt="Work Context 1" className="w-full h-64 object-cover rounded-sm hover:opacity-90 transition-opacity" />
-          <img src="https://images.unsplash.com/photo-1552063989-563b0a708eb1?q=80&w=800&auto=format&fit=crop" alt="Work Context 2" className="w-full h-64 object-cover rounded-sm hover:opacity-90 transition-opacity" />
-          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=800&auto=format&fit=crop" alt="Work Context 3" className="w-full h-64 object-cover rounded-sm hover:opacity-90 transition-opacity" />
-          <img src="https://images.unsplash.com/photo-1455459182396-ae46100617cb?q=80&w=800&auto=format&fit=crop" alt="Work Context 4" className="w-full h-64 object-cover rounded-sm hover:opacity-90 transition-opacity" />
+          {(content.images.trafficGallery || []).map((img: string, idx: number) => (
+            <img
+              key={idx}
+              src={img}
+              alt={`Work Context ${idx + 1}`}
+              className="w-full h-64 object-cover rounded-sm hover:opacity-90 transition-opacity"
+            />
+          ))}
         </div>
       </SectionWrapper>
 
@@ -426,10 +430,14 @@ const AppContent: React.FC = () => {
       <SectionWrapper dark>
         <SectionTitle title={content.cleaningPage.galleryTitle} light />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop" alt="Cleaning Context 1" className="w-full h-64 object-cover rounded-sm opacity-90 hover:opacity-100 transition-opacity" />
-          <img src="https://images.unsplash.com/photo-1527697361188-7880b5b9a61e?q=80&w=800&auto=format&fit=crop" alt="Cleaning Context 2" className="w-full h-64 object-cover rounded-sm opacity-90 hover:opacity-100 transition-opacity" />
-          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=800&auto=format&fit=crop" alt="Cleaning Context 3" className="w-full h-64 object-cover rounded-sm opacity-90 hover:opacity-100 transition-opacity" />
-          <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?q=80&w=800&auto=format&fit=crop" alt="Cleaning Context 4" className="w-full h-64 object-cover rounded-sm opacity-90 hover:opacity-100 transition-opacity" />
+          {(content.images.cleaningGallery || []).map((img: string, idx: number) => (
+            <img
+              key={idx}
+              src={img}
+              alt={`Cleaning Context ${idx + 1}`}
+              className="w-full h-64 object-cover rounded-sm opacity-90 hover:opacity-100 transition-opacity"
+            />
+          ))}
         </div>
       </SectionWrapper>
 

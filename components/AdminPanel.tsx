@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useContent } from '../ContentContext';
 import { Button } from './Shared';
 import {
   Save, Image as ImageIcon, Type, ArrowLeft, Lock, LogOut,
   Home, Navigation, Layers, Award, ListOrdered, DollarSign,
-  Car, Sparkles, Phone, FileText, Plus, Trash2, Globe, Upload, Loader2, CheckCircle, AlertCircle
+  Car, Sparkles, Phone, FileText, Plus, Trash2, Globe, Upload, Loader2, CheckCircle, AlertCircle, Mail
 } from 'lucide-react';
 import { PageId, Language } from '../types';
-import { uploadImage } from '../supabaseClient';
+import { uploadImage, signIn, signOut, getCurrentUser, onAuthStateChange } from '../supabaseClient';
 
 type TabId = 'home' | 'nav' | 'divisions' | 'values' | 'method' | 'rates' | 'traffic' | 'cleaning' | 'contact' | 'footer' | 'images';
 
@@ -40,25 +40,48 @@ export const AdminPanel: React.FC<{ setPage: (p: PageId) => void }> = ({ setPage
     setTimeout(() => setSaveMessage(null), 3000);
   };
 
-  // --- Authentication State ---
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [username, setUsername] = useState('');
+  // --- Authentication State (Supabase Auth) ---
+  const [user, setUser] = useState<any>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
+  // Check auth state on mount and listen for changes
+  useEffect(() => {
+    // Check if user is already logged in
+    getCurrentUser().then((currentUser) => {
+      setUser(currentUser);
+      setAuthLoading(false);
+    });
+
+    // Listen for auth state changes
+    const { data: { subscription } } = onAuthStateChange((currentUser) => {
+      setUser(currentUser);
+      setAuthLoading(false);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (username === 'admin' && password === 'admin') {
-      setIsAuthenticated(true);
-      setError('');
-    } else {
-      setError('Ongeldige inloggegevens (Invalid credentials)');
+    setError('');
+    setIsLoggingIn(true);
+
+    const result = await signIn(email, password);
+
+    if (!result.success) {
+      setError(result.error || 'Login failed. Please check your credentials.');
     }
+
+    setIsLoggingIn(false);
   };
 
-  const handleLogout = () => {
-    setIsAuthenticated(false);
-    setUsername('');
+  const handleLogout = async () => {
+    await signOut();
+    setEmail('');
     setPassword('');
   };
 
@@ -251,8 +274,166 @@ export const AdminPanel: React.FC<{ setPage: (p: PageId) => void }> = ({ setPage
     );
   };
 
+  // Gallery Upload Component (Multiple Images)
+  const GalleryUploadField: React.FC<{
+    label: string;
+    images: string[];
+    onChange: (images: string[]) => void;
+  }> = ({ label, images = [], onChange }) => {
+    const [isUploading, setIsUploading] = useState(false);
+    const fileInputRef = React.useRef<HTMLInputElement>(null);
+
+    const handleFileChange = async (file: File) => {
+      if (!file.type.startsWith('image/')) {
+        alert('Please upload an image file');
+        return;
+      }
+
+      setIsUploading(true);
+
+      try {
+        const imagePath = `gallery_${label.toLowerCase().replace(/\s+/g, '_')}`;
+        const publicUrl = await uploadImage(file, imagePath);
+
+        if (publicUrl) {
+          onChange([...images, publicUrl]);
+        } else {
+          // Fallback to Base64
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const base64 = e.target?.result as string;
+            onChange([...images, base64]);
+          };
+          reader.readAsDataURL(file);
+        }
+      } catch (error) {
+        alert('Error uploading image');
+      } finally {
+        setIsUploading(false);
+      }
+    };
+
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (file) handleFileChange(file);
+    };
+
+    const removeImage = (index: number) => {
+      const newImages = images.filter((_, i) => i !== index);
+      onChange(newImages);
+    };
+
+    const moveImage = (index: number, direction: 'up' | 'down') => {
+      if (
+        (direction === 'up' && index === 0) ||
+        (direction === 'down' && index === images.length - 1)
+      ) {
+        return;
+      }
+      const newImages = [...images];
+      const swapIndex = direction === 'up' ? index - 1 : index + 1;
+      [newImages[index], newImages[swapIndex]] = [newImages[swapIndex], newImages[index]];
+      onChange(newImages);
+    };
+
+    return (
+      <div className="mb-8">
+        <label className="block text-sm font-bold text-[#11224E] mb-3 uppercase tracking-wide">
+          {label}
+          <span className="ml-2 text-xs font-normal text-gray-500">({images.length} images)</span>
+        </label>
+
+        {/* Gallery Grid */}
+        {images.length > 0 && (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+            {images.map((img, idx) => (
+              <div key={idx} className="relative group">
+                <img
+                  src={img}
+                  alt={`Gallery ${idx + 1}`}
+                  className="w-full h-32 object-cover rounded-lg border-2 border-gray-200"
+                />
+                <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <div className="flex gap-1">
+                    <button
+                      onClick={() => moveImage(idx, 'up')}
+                      disabled={idx === 0}
+                      className={`p-1 rounded ${idx === 0 ? 'text-gray-400' : 'text-white hover:bg-white/20'}`}
+                      title="Move left"
+                    >
+                      ←
+                    </button>
+                    <button
+                      onClick={() => moveImage(idx, 'down')}
+                      disabled={idx === images.length - 1}
+                      className={`p-1 rounded ${idx === images.length - 1 ? 'text-gray-400' : 'text-white hover:bg-white/20'}`}
+                      title="Move right"
+                    >
+                      →
+                    </button>
+                    <button
+                      onClick={() => removeImage(idx)}
+                      className="p-1 rounded text-red-400 hover:text-red-300 hover:bg-white/20"
+                      title="Remove"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                </div>
+                <span className="absolute bottom-1 left-1 bg-black/50 text-white text-xs px-2 py-0.5 rounded">
+                  {idx + 1}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Add Image Button */}
+        <div
+          onClick={() => fileInputRef.current?.click()}
+          className={`
+            border-2 border-dashed rounded-lg p-4 text-center cursor-pointer transition-all
+            border-gray-300 hover:border-[#F87B1B] hover:bg-gray-50
+            ${isUploading ? 'pointer-events-none opacity-50' : ''}
+          `}
+        >
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleInputChange}
+            className="hidden"
+          />
+          {isUploading ? (
+            <div className="flex items-center justify-center gap-2">
+              <Loader2 size={20} className="text-[#F87B1B] animate-spin" />
+              <span className="text-gray-600">Uploading...</span>
+            </div>
+          ) : (
+            <div className="flex items-center justify-center gap-2">
+              <Plus size={20} className="text-[#F87B1B]" />
+              <span className="text-gray-600 font-medium">Add Image to Gallery</span>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  // --- RENDER LOADING STATE ---
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#11224E] flex items-center justify-center px-4">
+        <div className="text-center">
+          <Loader2 size={48} className="text-[#F87B1B] animate-spin mx-auto mb-4" />
+          <p className="text-white">Checking authentication...</p>
+        </div>
+      </div>
+    );
+  }
+
   // --- RENDER LOGIN SCREEN ---
-  if (!isAuthenticated) {
+  if (!user) {
     return (
       <div className="min-h-screen bg-[#11224E] flex items-center justify-center px-4">
         <div className="bg-white w-full max-w-md p-8 rounded-sm shadow-2xl border-t-8 border-[#F87B1B]">
@@ -264,24 +445,32 @@ export const AdminPanel: React.FC<{ setPage: (p: PageId) => void }> = ({ setPage
 
           <form onSubmit={handleLogin} className="space-y-6">
             <div>
-              <label className="block text-sm font-bold text-gray-700 mb-2">Gebruikersnaam</label>
-              <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                className="w-full p-3 bg-gray-50 border border-gray-300 rounded focus:border-[#F87B1B] focus:ring-1 focus:ring-[#F87B1B] outline-none transition-all"
-                placeholder="admin"
-              />
+              <label className="block text-sm font-bold text-gray-700 mb-2">Email</label>
+              <div className="relative">
+                <Mail size={18} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full p-3 pl-10 bg-gray-50 border border-gray-300 rounded focus:border-[#F87B1B] focus:ring-1 focus:ring-[#F87B1B] outline-none transition-all"
+                  placeholder="admin@tgt-group.nl"
+                  required
+                />
+              </div>
             </div>
             <div>
               <label className="block text-sm font-bold text-gray-700 mb-2">Wachtwoord</label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full p-3 bg-gray-50 border border-gray-300 rounded focus:border-[#F87B1B] focus:ring-1 focus:ring-[#F87B1B] outline-none transition-all"
-                placeholder="•••••"
-              />
+              <div className="relative">
+                <Lock size={18} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full p-3 pl-10 bg-gray-50 border border-gray-300 rounded focus:border-[#F87B1B] focus:ring-1 focus:ring-[#F87B1B] outline-none transition-all"
+                  placeholder="•••••••••"
+                  required
+                />
+              </div>
             </div>
 
             {error && (
@@ -292,9 +481,18 @@ export const AdminPanel: React.FC<{ setPage: (p: PageId) => void }> = ({ setPage
 
             <button
               type="submit"
-              className="w-full bg-[#F87B1B] text-white font-bold py-3 uppercase tracking-wider hover:bg-[#d66610] transition-colors shadow-lg"
+              disabled={isLoggingIn}
+              className={`w-full bg-[#F87B1B] text-white font-bold py-3 uppercase tracking-wider transition-colors shadow-lg flex items-center justify-center gap-2 ${isLoggingIn ? 'opacity-70 cursor-not-allowed' : 'hover:bg-[#d66610]'
+                }`}
             >
-              Inloggen
+              {isLoggingIn ? (
+                <>
+                  <Loader2 size={18} className="animate-spin" />
+                  Inloggen...
+                </>
+              ) : (
+                'Inloggen'
+              )}
             </button>
           </form>
 
@@ -571,17 +769,82 @@ export const AdminPanel: React.FC<{ setPage: (p: PageId) => void }> = ({ setPage
 
   const renderImagesTab = () => (
     <>
-      <SectionHeader title="Image Management" subtitle="Upload images directly from your computer" />
+      <SectionHeader title="Image Management" subtitle="Manage all website images organized by section" />
+
       <div className="bg-blue-50 p-4 mb-6 rounded text-sm text-blue-800 border border-blue-100">
-        <strong>Tip:</strong> Click or drag images to upload. Use high-quality images (1600px width recommended for hero images). Supported formats: JPG, PNG, GIF, WebP.
+        <strong>Tips:</strong>
+        <ul className="mt-2 space-y-1 list-disc list-inside">
+          <li>Use high-quality images (1600px width for hero images, 800px for cards/gallery)</li>
+          <li>Supported formats: JPG, PNG, GIF, WebP</li>
+          <li>Gallery images can be reordered by hovering and clicking the arrow buttons</li>
+        </ul>
       </div>
 
-      <div className="space-y-8">
-        <ImageUploadField label="Home Hero Image" value={content.images.homeHero} onChange={(v) => updateContent(lang, 'images', 'homeHero', v)} />
-        <ImageUploadField label="Traffic Card Image" value={content.images.trafficCard} onChange={(v) => updateContent(lang, 'images', 'trafficCard', v)} />
-        <ImageUploadField label="Cleaning Card Image" value={content.images.cleaningCard} onChange={(v) => updateContent(lang, 'images', 'cleaningCard', v)} />
-        <ImageUploadField label="Traffic Hero Image" value={content.images.trafficHero} onChange={(v) => updateContent(lang, 'images', 'trafficHero', v)} />
-        <ImageUploadField label="Cleaning Hero Image" value={content.images.cleaningHero} onChange={(v) => updateContent(lang, 'images', 'cleaningHero', v)} />
+      {/* HOME PAGE SECTION */}
+      <div className="mb-10">
+        <div className="flex items-center gap-3 mb-6 pb-3 border-b-2 border-[#11224E]">
+          <Home size={24} className="text-[#11224E]" />
+          <h3 className="text-xl font-bold text-[#11224E]">Home Page</h3>
+        </div>
+        <ImageUploadField
+          label="Hero Background Image"
+          value={content.images.homeHero}
+          onChange={(v) => updateContent(lang, 'images', 'homeHero', v)}
+        />
+      </div>
+
+      {/* TRAFFIC DIVISION SECTION */}
+      <div className="mb-10">
+        <div className="flex items-center gap-3 mb-6 pb-3 border-b-2 border-[#F87B1B]">
+          <Car size={24} className="text-[#F87B1B]" />
+          <h3 className="text-xl font-bold text-[#11224E]">Traffic Division (Verkeer)</h3>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <ImageUploadField
+            label="Card Thumbnail"
+            value={content.images.trafficCard}
+            onChange={(v) => updateContent(lang, 'images', 'trafficCard', v)}
+          />
+          <ImageUploadField
+            label="Page Hero Background"
+            value={content.images.trafficHero}
+            onChange={(v) => updateContent(lang, 'images', 'trafficHero', v)}
+          />
+        </div>
+
+        <GalleryUploadField
+          label="Work in Practice Gallery"
+          images={content.images.trafficGallery || []}
+          onChange={(images) => updateContent(lang, 'images', 'trafficGallery', images)}
+        />
+      </div>
+
+      {/* CLEANING DIVISION SECTION */}
+      <div className="mb-10">
+        <div className="flex items-center gap-3 mb-6 pb-3 border-b-2 border-[#CBD99B]">
+          <Sparkles size={24} className="text-[#CBD99B]" />
+          <h3 className="text-xl font-bold text-[#11224E]">Cleaning Division (Schoonmaak)</h3>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <ImageUploadField
+            label="Card Thumbnail"
+            value={content.images.cleaningCard}
+            onChange={(v) => updateContent(lang, 'images', 'cleaningCard', v)}
+          />
+          <ImageUploadField
+            label="Page Hero Background"
+            value={content.images.cleaningHero}
+            onChange={(v) => updateContent(lang, 'images', 'cleaningHero', v)}
+          />
+        </div>
+
+        <GalleryUploadField
+          label="Work in Practice Gallery"
+          images={content.images.cleaningGallery || []}
+          onChange={(images) => updateContent(lang, 'images', 'cleaningGallery', images)}
+        />
       </div>
     </>
   );
@@ -613,8 +876,8 @@ export const AdminPanel: React.FC<{ setPage: (p: PageId) => void }> = ({ setPage
               onClick={handleSave}
               disabled={isSaving || !hasUnsavedChanges}
               className={`flex items-center text-sm px-4 py-2 rounded transition-colors font-bold ${hasUnsavedChanges
-                  ? 'bg-green-600 hover:bg-green-700 text-white'
-                  : 'bg-gray-500 text-gray-300 cursor-not-allowed'
+                ? 'bg-green-600 hover:bg-green-700 text-white'
+                : 'bg-gray-500 text-gray-300 cursor-not-allowed'
                 }`}
             >
               {isSaving ? (
@@ -646,7 +909,7 @@ export const AdminPanel: React.FC<{ setPage: (p: PageId) => void }> = ({ setPage
               </button>
             </div>
             <div className="text-xs text-gray-400 hidden md:block">
-              Editing: <span className="text-white font-bold">{lang === 'nl' ? 'Dutch' : 'English'}</span>
+              <span className="text-white font-bold">{user?.email}</span>
             </div>
             <button
               onClick={handleLogout}
