@@ -21,9 +21,40 @@ import {
 } from 'lucide-react';
 
 const AppContent: React.FC = () => {
-  // Default to home page
-  const [currentPage, setPage] = useState<PageId>('home');
+  // Map URL paths to page IDs
+  const getPageFromUrl = (): PageId => {
+    const path = window.location.pathname.replace(/^\//, '').toLowerCase();
+    const validPages: PageId[] = ['home', 'traffic', 'cleaning', 'admin', 'under-construction'];
+    if (validPages.includes(path as PageId)) {
+      return path as PageId;
+    }
+    return 'home';
+  };
+
+  // Initialize from URL
+  const [currentPage, setCurrentPage] = useState<PageId>(getPageFromUrl());
   const { content } = useContent();
+
+  // Custom setPage that also updates URL
+  const setPage = (page: PageId) => {
+    const url = page === 'home' ? '/' : `/${page}`;
+    window.history.pushState({ page }, '', url);
+    setCurrentPage(page);
+  };
+
+  // Handle browser back/forward buttons
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      if (event.state?.page) {
+        setCurrentPage(event.state.page);
+      } else {
+        setCurrentPage(getPageFromUrl());
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Map icons to list indices locally
   const valuesIcons = [ShieldCheck, Users, Briefcase, Clock, Award];
