@@ -116,12 +116,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, setPage }) => {
   return (
     <nav className="fixed top-0 left-0 w-full z-50 bg-[#11224E] text-white shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-24">
+        <div className="flex justify-between items-center h-28">
           <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => handleNavClick('home')}>
             <img
               src={logo}
               alt="TGT Group"
-              className="h-20 w-auto object-contain brightness-0 invert"
+              className="h-32 w-auto object-contain brightness-0 invert"
             />
           </div>
 
@@ -220,7 +220,7 @@ export const Footer: React.FC<FooterProps> = ({ setPage }) => {
           <img
             src={logo}
             alt="TGT Group"
-            className="h-24 w-auto object-contain brightness-0 invert mb-6"
+            className="h-40 w-auto object-contain brightness-0 invert mb-6"
           />
           <h3 className="text-white text-lg font-bold uppercase tracking-wider mb-2">{t.company}</h3>
           <p className="mb-2">{t.desc}</p>
@@ -236,11 +236,11 @@ export const Footer: React.FC<FooterProps> = ({ setPage }) => {
           <ul className="space-y-3">
             <li className="flex items-center">
               <ChevronRight size={16} className="text-[#F87B1B] mr-2" />
-              TGT Verkeer
+              TGT Diensten – Verkeer
             </li>
             <li className="flex items-center">
               <ChevronRight size={16} className="text-[#F87B1B] mr-2" />
-              TGT Clean Services
+              TGT Diensten – Schoonmaak
             </li>
           </ul>
         </div>

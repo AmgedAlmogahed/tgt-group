@@ -18,7 +18,7 @@ export const UnderConstruction: React.FC = () => {
                 <img
                     src={logo}
                     alt="TGT Group"
-                    className="h-32 md:h-40 mx-auto mb-10 brightness-0 invert"
+                    className="h-72 md:h-96 mx-auto mb-10 brightness-0 invert"
                 />
 
                 <div className="inline-block px-4 py-2 bg-[#F87B1B] rounded-sm text-sm font-bold uppercase tracking-widest mb-6">
@@ -38,7 +38,7 @@ export const UnderConstruction: React.FC = () => {
                     <div className="flex flex-col items-center p-4">
                         <Mail className="text-[#F87B1B] mb-3" size={32} />
                         <h3 className="font-bold uppercase tracking-wider text-sm mb-1">Email</h3>
-                        <p className="text-gray-300 text-sm">info@tgtgroup.nl</p>
+                        <p className="text-gray-300 text-sm">info@tgt-diensten.nl</p>
                     </div>
 
                     <div className="flex flex-col items-center p-4">

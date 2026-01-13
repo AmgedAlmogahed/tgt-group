@@ -21,8 +21,8 @@ import {
 } from 'lucide-react';
 
 const AppContent: React.FC = () => {
-  //Redirect all to under construction by default
-  const [currentPage, setPage] = useState<PageId>('under-construction');
+  // Default to home page
+  const [currentPage, setPage] = useState<PageId>('home');
   const { content } = useContent();
 
   // Map icons to list indices locally
@@ -491,7 +491,7 @@ const AppContent: React.FC = () => {
                     <Mail className="text-[#F87B1B] mt-1 mr-4" size={24} />
                     <div>
                       <h4 className="font-bold text-white uppercase tracking-wider">{content.contact.labels.email}</h4>
-                      <p className="text-gray-300">info@tgtgroup.nl</p>
+                      <p className="text-gray-300">info@tgt-diensten.nl</p>
                     </div>
                   </div>
                 </div>

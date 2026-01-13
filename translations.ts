@@ -4,8 +4,8 @@ export const initialTranslations = {
   nl: {
     nav: {
       home: 'Home',
-      traffic: 'TGT Verkeer',
-      cleaning: 'TGT Clean Services',
+      traffic: 'TGT Diensten – Verkeer',
+      cleaning: 'TGT Diensten – Schoonmaak',
       contact: 'Contact',
     },
     images: {
@@ -16,24 +16,24 @@ export const initialTranslations = {
       cleaningHero: 'https://images.unsplash.com/photo-1584622050111-993a426fbf0a?q=80&w=1600&auto=format&fit=crop',
     },
     home: {
-      tag: 'Bedrijfsprofiel',
-      title: 'Algemene Bedrijfsintroductie',
-      subtitle: 'TGT Group',
-      description1: 'TGT Group is een professioneel en veelzijdig dienstverlenend bedrijf dat actief is in Nederland, gespecialiseerd in verkeersmanagement en schoonmaakdiensten.',
-      description2: 'Wij ondersteunen bedrijven, gemeenten en organisaties met betrouwbare oplossingen die bijdragen aan veiligheid, orde en een schone werkomgeving.',
-      ctaPrimary: 'Neem contact met ons op',
+      tag: 'Professionele Dienstverlening',
+      title: 'TGT Diensten',
+      subtitle: 'Verkeer & Schoonmaak onder één organisatie',
+      description1: 'TGT Diensten is een professioneel en veelzijdig dienstverlenend bedrijf, actief in heel Nederland. Wij leveren betrouwbare en kwalitatieve diensten op het gebied van verkeersmanagement en professionele schoonmaak.',
+      description2: 'Dankzij onze duidelijke structuur, flexibele inzetbaarheid en professionele aanpak ontzorgen wij onze opdrachtgevers volledig, zowel bij tijdelijke projecten als bij langdurige samenwerkingen.',
+      ctaPrimary: 'Neem contact op',
       ctaSecondary: 'Vraag een offerte aan'
     },
     divisions: {
       traffic: {
-        title: 'TGT Verkeer',
-        desc: 'Specialist in verkeersmanagement en verkeersveiligheid voor infrastructuur, evenementen en tijdelijke verkeerssituaties.',
-        link: 'Bekijk divisie'
+        title: 'TGT Diensten – Verkeer',
+        desc: 'Specialist in verkeersmanagement en verkeersveiligheid. Wij verzorgen gecertificeerde verkeersregelaars, tijdelijke verkeersmaatregelen, verkeersplannen (CROW 96b) en 24/7 nood- en spoedinzet.',
+        link: 'Bekijk diensten'
       },
       cleaning: {
-        title: 'TGT Clean Services',
-        desc: 'Professionele schoonmaakdiensten voor bedrijven, instellingen en bouwprojecten in heel Nederland.',
-        link: 'Bekijk divisie'
+        title: 'TGT Diensten – Schoonmaak',
+        desc: 'Professionele schoonmaakdiensten voor bedrijven, instellingen en bouwprojecten. Met vaste teams, duidelijke afspraken en constante kwaliteitscontrole zorgen wij voor schone en representatieve omgevingen.',
+        link: 'Bekijk diensten'
       }
     },
     values: {
@@ -44,74 +44,74 @@ export const initialTranslations = {
       title: 'Werkwijze',
       subtitle: 'Onze gestructureerde aanpak voor elk project.',
       steps: [
-        { title: "Inventarisatie", desc: "Wensen en behoeften" },
-        { title: "Voorbereiding", desc: "Planning & afspraken" },
-        { title: "Uitvoering", desc: "Professionele uitvoering" },
-        { title: "Evaluatie", desc: "Kwaliteitscontrole" },
+        { title: "Inventarisatie", desc: "Analyse van de situatie, wensen en eisen van de opdrachtgever." },
+        { title: "Voorbereiding", desc: "Opstellen van een plan van aanpak en duidelijke afspraken." },
+        { title: "Uitvoering", desc: "Professionele uitvoering door ervaren en vaste teams." },
+        { title: "Evaluatie", desc: "Controle, evaluatie en kwaliteitsbewaking." },
       ]
     },
     rates: {
       title: 'Tarieven',
       traffic: {
-        title: 'Verkeer',
-        price: 'Op aanvraag',
-        sub: 'Afhankelijk van project en inzet.'
+        title: 'Verkeer (indicatief)',
+        price: 'Op basis van maatwerk',
+        sub: 'Voor verkeersdiensten werken wij uitsluitend op basis van maatwerk en offerte.'
       },
       cleaning: {
-        title: 'Schoonmaak',
+        title: 'Schoonmaak (indicatief)',
         items: [
-          { l: "Reguliere schoonmaak", p: "€22 – €30 p/u" },
-          { l: "Kantoorschoonmaak", p: "vanaf €800 p/m" },
-          { l: "Bouw & oplevering", p: "€28 – €35 p/u" },
-          { l: "Glasbewassing", p: "€3 – €6 p/m²" },
-          { l: "Spoed", p: "+25% tot +50%" },
+          { l: "Kantoorschoonmaak", p: "Op aanvraag" },
+          { l: "Bedrijfsschoonmaak", p: "Op aanvraag" },
+          { l: "Bouw- en opleveringsschoonmaak", p: "Op aanvraag" },
+          { l: "VvE-schoonmaak", p: "Op aanvraag" },
+          { l: "Glasbewassing", p: "Op aanvraag" },
         ]
       },
-      disclaimer: '* Offerte is altijd leidend.'
+      disclaimer: 'Alle tarieven worden uitsluitend verstrekt via een offerte. De offerte is altijd leidend.'
     },
     trafficPage: {
-      heroTitle: 'TGT Verkeer',
-      heroDesc: 'TGT Verkeer is gespecialiseerd in het regelen, begeleiden en beheren van verkeersstromen bij infrastructurele werkzaamheden, evenementen en tijdelijke verkeerssituaties. Wij werken met gecertificeerde verkeersregelaars en volgens de geldende wet- en regelgeving, waaronder de CROW-richtlijnen.',
-      servicesTitle: 'Diensten',
+      heroTitle: 'TGT Diensten – Verkeer',
+      heroDesc: 'TGT Diensten – Verkeer is gespecialiseerd in het regelen, begeleiden en beheren van verkeersstromen bij infrastructurele werkzaamheden, evenementen en tijdelijke verkeerssituaties. Wij werken met gecertificeerde verkeersregelaars en conform de geldende wet- en regelgeving, waaronder de CROW-richtlijnen (CROW 96b). Onze focus ligt op veiligheid, efficiëntie en duidelijke communicatie op locatie.',
+      servicesTitle: 'Diensten – Verkeer',
       services: [
-        { title: 'Gecertificeerde verkeersregelaars', desc: 'Professionele begeleiding van verkeersstromen.' },
-        { title: 'Tijdelijke verkeersmaatregelen (TVM)', desc: 'Plaatsing en onderhoud van bebording en afzettingen.' },
-        { title: 'Verkeersplannen (CROW 96b)', desc: 'Gedetailleerde tekeningen en plannen voor vergunningaanvragen.' },
-        { title: 'Verkeersbegeleiding bij evenementen', desc: 'Veilige in- en uitstroom van bezoekers.' },
-        { title: 'Ondersteuning bij wegwerkzaamheden', desc: 'Veiligheid voor wegwerkers en weggebruikers.' },
-        { title: 'Nood- en spoedinzet (24/7)', desc: 'Directe inzet bij calamiteiten.' }
+        { title: 'Gecertificeerde verkeersregelaars', desc: 'Professioneel opgeleide en gecertificeerde verkeersregelaars voor diverse verkeerssituaties.' },
+        { title: 'Tijdelijke verkeersmaatregelen (TVM)', desc: 'Plaatsing, onderhoud en verwijdering van tijdelijke verkeersmaatregelen en bebording.' },
+        { title: 'Verkeersplannen (CROW 96b)', desc: 'Opstellen van duidelijke en goedgekeurde verkeersplannen conform de geldende richtlijnen.' },
+        { title: 'Verkeersbegeleiding bij evenementen', desc: 'Veilige en overzichtelijke verkeersafwikkeling bij evenementen en openbare bijeenkomsten.' },
+        { title: 'Parkeer- en publieksbegeleiding', desc: 'Structuur en doorstroming van verkeer en bezoekersstromen op locatie.' },
+        { title: 'Nood- en spoedinzet (24/7)', desc: 'Snelle inzet bij calamiteiten en onverwachte verkeerssituaties.' }
       ],
       complianceTitle: 'Compliance & Wetgeving',
-      complianceText: '"Wij werken volgens de geldende richtlijnen en wetgeving, waaronder CROW 96b, en leveren maatwerkoplossingen afgestemd op iedere situatie."',
+      complianceText: '"TGT Diensten – Verkeer werkt volledig conform alle relevante wet- en regelgeving, waaronder CROW 96b, richtlijnen voor verkeersregelaars, en gemeentelijke en lokale voorschriften. Veiligheid en naleving staan altijd centraal."',
       galleryTitle: 'Werk in de Praktijk',
-      targetsTitle: 'Doelgroepen',
-      targets: ['Aannemers', 'Gemeenten', 'Evenementenorganisaties', 'Infrabedrijven']
+      targetsTitle: 'Doelgroepen – Verkeer',
+      targets: ['Aannemers en infrabedrijven', 'Gemeenten', 'Evenementenorganisaties', 'Projectontwikkelaars']
     },
     cleaningPage: {
-      heroTitle: 'TGT Clean Services',
-      heroDesc: 'TGT Clean Services levert professionele en betrouwbare schoonmaakdiensten aan bedrijven, instellingen en bouwprojecten door heel Nederland. Wij zorgen voor schone, hygiënische en representatieve omgevingen, afgestemd op de wensen van onze opdrachtgevers.',
-      servicesTitle: 'Diensten',
+      heroTitle: 'TGT Diensten – Schoonmaak',
+      heroDesc: 'TGT Diensten – Schoonmaak levert professionele en betrouwbare schoonmaakdiensten aan bedrijven, instellingen en bouwprojecten in heel Nederland. Wij zorgen voor schone, hygiënische en representatieve omgevingen, volledig afgestemd op de wensen en eisen van onze opdrachtgevers.',
+      servicesTitle: 'Diensten – Schoonmaak',
       services: [
-        { title: 'Kantoorschoonmaak', desc: 'Dagelijks of periodiek onderhoud van kantoorruimtes.' },
-        { title: 'Bedrijfsschoonmaak', desc: 'Schoonmaak van bedrijfshallen en industriële omgevingen.' },
-        { title: 'Bouw- en opleveringsschoonmaak', desc: 'Grondige reiniging na nieuwbouw of renovatie.' },
-        { title: 'VvE-schoonmaak', desc: 'Schoonmaak van trappenhuizen en algemene ruimtes.' },
-        { title: 'Glasbewassing', desc: 'Professionele glasbewassing voor binnen en buiten.' },
-        { title: 'Dieptereiniging', desc: 'Intensieve reiniging van sanitair en keukens.' },
-        { title: 'Spoed- en calamiteitenschoonmaak', desc: 'Directe actie bij waterschade of incidenten.' }
+        { title: 'Kantoorschoonmaak', desc: 'Structurele schoonmaak van kantoren en werkplekken.' },
+        { title: 'Bedrijfsschoonmaak', desc: 'Schoonmaak van bedrijfspanden, logistieke ruimtes en faciliteiten.' },
+        { title: 'Bouw- en opleveringsschoonmaak', desc: 'Grondige reiniging na bouw- en renovatiewerkzaamheden.' },
+        { title: 'VvE-schoonmaak', desc: 'Schoonmaak van algemene ruimtes in wooncomplexen.' },
+        { title: 'Glasbewassing', desc: 'Professionele reiniging van ramen en gevelglas.' },
+        { title: 'Dieptereiniging', desc: 'Intensieve en specialistische reiniging van vloeren en sanitaire ruimtes.' },
+        { title: 'Spoed- en calamiteitenschoonmaak', desc: 'Snelle inzet bij calamiteiten en urgente situaties.' }
       ],
       galleryTitle: 'Werk in de Praktijk',
-      targetsTitle: 'Doelgroepen',
-      targets: ['Bedrijven en kantoren', 'Gemeenten', 'Bouwbedrijven en aannemers', 'Vastgoedbeheerders', 'Scholen en instellingen']
+      targetsTitle: 'Doelgroepen – Schoonmaak',
+      targets: ['Bedrijven en kantoren', 'Gemeenten en instellingen', 'Bouwbedrijven en aannemers', 'Vastgoedbeheerders en VvE\'s', 'Scholen en zorginstellingen']
     },
     contact: {
       title: 'Contact',
-      intro: 'Heeft u vragen over onze diensten of wilt u een samenwerking bespreken? Neem contact met ons op via onderstaande gegevens of het formulier.',
+      intro: 'Neem vrijblijvend contact met ons op voor meer informatie of een offerte op maat. TGT Diensten denkt actief met u mee.',
       labels: {
         address: 'Adres',
         phone: 'Telefoon',
         email: 'E-mail',
-        formTitle: 'Stuur ons een bericht',
+        formTitle: 'Contactformulier',
         name: 'Naam',
         subject: 'Onderwerp',
         message: 'Bericht',
@@ -124,8 +124,8 @@ export const initialTranslations = {
       }
     },
     footer: {
-      company: 'TGT Group',
-      desc: 'Professionele dienstverlening voor overheid en bedrijfsleven.',
+      company: 'TGT Diensten',
+      desc: 'Verkeer & Schoonmaak onder één organisatie. Professionele dienstverlening voor bedrijven, gemeenten en organisaties.',
       legalTitle: 'Juridisch',
       tradeNames: 'Handelsnamen',
       links: {
@@ -139,8 +139,8 @@ export const initialTranslations = {
   en: {
     nav: {
       home: 'Home',
-      traffic: 'TGT Traffic',
-      cleaning: 'TGT Clean Services',
+      traffic: 'TGT Diensten – Traffic',
+      cleaning: 'TGT Diensten – Cleaning',
       contact: 'Contact',
     },
     images: {
@@ -151,24 +151,24 @@ export const initialTranslations = {
       cleaningHero: 'https://images.unsplash.com/photo-1584622050111-993a426fbf0a?q=80&w=1600&auto=format&fit=crop',
     },
     home: {
-      tag: 'Corporate Profile',
-      title: 'General Company Introduction',
-      subtitle: 'TGT Group',
-      description1: 'TGT Group is a professional and versatile service company active in the Netherlands, specializing in traffic management and cleaning services.',
-      description2: 'We support companies, municipalities, and organizations with reliable solutions that contribute to safety, order, and a clean working environment.',
+      tag: 'Professional Services',
+      title: 'TGT Diensten',
+      subtitle: 'Traffic & Cleaning under one organization',
+      description1: 'TGT Diensten is a professional and versatile service company, active throughout the Netherlands. We provide reliable and quality services in traffic management and professional cleaning.',
+      description2: 'Thanks to our clear structure, flexible deployment and professional approach, we fully support our clients, both for temporary projects and long-term collaborations.',
       ctaPrimary: 'Contact us',
       ctaSecondary: 'Request a quote'
     },
     divisions: {
       traffic: {
-        title: 'TGT Traffic',
-        desc: 'Specialist in traffic management and traffic safety for infrastructure, events, and temporary traffic situations.',
-        link: 'View division'
+        title: 'TGT Diensten – Traffic',
+        desc: 'Specialist in traffic management and traffic safety. We provide certified traffic controllers, temporary traffic measures, traffic plans (CROW 96b) and 24/7 emergency deployment.',
+        link: 'View services'
       },
       cleaning: {
-        title: 'TGT Clean Services',
-        desc: 'Professional cleaning services for companies, institutions, and construction projects throughout the Netherlands.',
-        link: 'View division'
+        title: 'TGT Diensten – Cleaning',
+        desc: 'Professional cleaning services for companies, institutions and construction projects. With permanent teams, clear agreements and constant quality control, we ensure clean and representative environments.',
+        link: 'View services'
       }
     },
     values: {
@@ -179,74 +179,74 @@ export const initialTranslations = {
       title: 'Methodology',
       subtitle: 'Our structured approach for every project.',
       steps: [
-        { title: "Inventory", desc: "Wishes and needs" },
-        { title: "Preparation", desc: "Planning & agreements" },
-        { title: "Execution", desc: "Professional execution" },
-        { title: "Evaluation", desc: "Quality control" },
+        { title: "Inventory", desc: "Analysis of the situation, wishes and requirements of the client." },
+        { title: "Preparation", desc: "Drawing up a plan of action and clear agreements." },
+        { title: "Execution", desc: "Professional execution by experienced and permanent teams." },
+        { title: "Evaluation", desc: "Control, evaluation and quality assurance." },
       ]
     },
     rates: {
       title: 'Rates',
       traffic: {
-        title: 'Traffic',
-        price: 'On request',
-        sub: 'Depending on project and deployment.'
+        title: 'Traffic (indicative)',
+        price: 'Custom basis',
+        sub: 'For traffic services we work exclusively on the basis of customization and quotation.'
       },
       cleaning: {
-        title: 'Cleaning',
+        title: 'Cleaning (indicative)',
         items: [
-          { l: "Regular cleaning", p: "€22 – €30 p/h" },
-          { l: "Office cleaning", p: "from €800 p/m" },
-          { l: "Construction & delivery", p: "€28 – €35 p/h" },
-          { l: "Window cleaning", p: "€3 – €6 p/m²" },
-          { l: "Urgent", p: "+25% to +50%" },
+          { l: "Office cleaning", p: "On request" },
+          { l: "Industrial cleaning", p: "On request" },
+          { l: "Construction & delivery cleaning", p: "On request" },
+          { l: "HOA (VvE) cleaning", p: "On request" },
+          { l: "Window cleaning", p: "On request" },
         ]
       },
-      disclaimer: '* Quotation is always leading.'
+      disclaimer: 'All rates are provided exclusively via a quotation. The quotation is always leading.'
     },
     trafficPage: {
-      heroTitle: 'TGT Traffic',
-      heroDesc: 'TGT Traffic specializes in regulating, guiding, and managing traffic flows during infrastructural works, events, and temporary traffic situations. We work with certified traffic controllers and in accordance with applicable laws and regulations, including CROW guidelines.',
-      servicesTitle: 'Services',
+      heroTitle: 'TGT Diensten – Traffic',
+      heroDesc: 'TGT Diensten – Traffic specializes in regulating, guiding and managing traffic flows during infrastructural works, events and temporary traffic situations. We work with certified traffic controllers and in accordance with applicable laws and regulations, including the CROW guidelines (CROW 96b). Our focus is on safety, efficiency and clear communication on location.',
+      servicesTitle: 'Traffic Services',
       services: [
-        { title: 'Certified traffic controllers', desc: 'Professional guidance of traffic flows.' },
-        { title: 'Temporary traffic measures (TVM)', desc: 'Placement and maintenance of signage and barriers.' },
-        { title: 'Traffic plans (CROW 96b)', desc: 'Detailed drawings and plans for permit applications.' },
-        { title: 'Traffic support for events', desc: 'Safe inflow and outflow of visitors.' },
-        { title: 'Support for roadworks', desc: 'Safety for road workers and road users.' },
-        { title: 'Emergency and urgent deployment (24/7)', desc: 'Immediate deployment in case of calamities.' }
+        { title: 'Certified traffic controllers', desc: 'Professionally trained and certified traffic controllers for various traffic situations.' },
+        { title: 'Temporary traffic measures (TVM)', desc: 'Placement, maintenance and removal of temporary traffic measures and signage.' },
+        { title: 'Traffic plans (CROW 96b)', desc: 'Preparation of clear and approved traffic plans in accordance with applicable guidelines.' },
+        { title: 'Traffic guidance at events', desc: 'Safe and orderly traffic flow at events and public gatherings.' },
+        { title: 'Parking and crowd management', desc: 'Structure and flow of traffic and visitor flows on location.' },
+        { title: 'Emergency deployment (24/7)', desc: 'Rapid deployment in case of calamities and unexpected traffic situations.' }
       ],
       complianceTitle: 'Compliance & Legislation',
-      complianceText: '"We work according to applicable guidelines and legislation, including CROW 96b, and provide custom solutions tailored to every situation."',
+      complianceText: '"TGT Diensten – Traffic works fully in accordance with all relevant laws and regulations, including CROW 96b, guidelines for traffic controllers, and municipal and local regulations. Safety and compliance are always central."',
       galleryTitle: 'Work in Practice',
-      targetsTitle: 'Target Groups',
-      targets: ['Contractors', 'Municipalities', 'Event organizations', 'Infrastructure companies']
+      targetsTitle: 'Target Groups – Traffic',
+      targets: ['Contractors and infrastructure companies', 'Municipalities', 'Event organizations', 'Project developers']
     },
     cleaningPage: {
-      heroTitle: 'TGT Clean Services',
-      heroDesc: 'TGT Clean Services provides professional and reliable cleaning services to companies, institutions, and construction projects throughout the Netherlands. We ensure clean, hygienic, and representative environments, tailored to the wishes of our clients.',
-      servicesTitle: 'Services',
+      heroTitle: 'TGT Diensten – Cleaning',
+      heroDesc: 'TGT Diensten – Cleaning provides professional and reliable cleaning services to companies, institutions and construction projects throughout the Netherlands. We ensure clean, hygienic and representative environments, fully tailored to the wishes and requirements of our clients.',
+      servicesTitle: 'Cleaning Services',
       services: [
-        { title: 'Office cleaning', desc: 'Daily or periodic maintenance of office spaces.' },
-        { title: 'Industrial cleaning', desc: 'Cleaning of industrial halls and environments.' },
-        { title: 'Construction and delivery cleaning', desc: 'Thorough cleaning after new construction or renovation.' },
-        { title: 'HOA (VvE) cleaning', desc: 'Cleaning of stairwells and common areas.' },
-        { title: 'Window cleaning', desc: 'Professional window cleaning for indoors and outdoors.' },
-        { title: 'Deep cleaning', desc: 'Intensive cleaning of sanitary facilities and kitchens.' },
-        { title: 'Emergency and calamity cleaning', desc: 'Immediate action in case of water damage or incidents.' }
+        { title: 'Office cleaning', desc: 'Structural cleaning of offices and workplaces.' },
+        { title: 'Industrial cleaning', desc: 'Cleaning of business premises, logistics spaces and facilities.' },
+        { title: 'Construction & delivery cleaning', desc: 'Thorough cleaning after construction and renovation work.' },
+        { title: 'HOA (VvE) cleaning', desc: 'Cleaning of common areas in residential complexes.' },
+        { title: 'Window cleaning', desc: 'Professional cleaning of windows and facade glass.' },
+        { title: 'Deep cleaning', desc: 'Intensive and specialized cleaning of floors and sanitary areas.' },
+        { title: 'Emergency cleaning', desc: 'Rapid deployment in case of calamities and urgent situations.' }
       ],
       galleryTitle: 'Work in Practice',
-      targetsTitle: 'Target Groups',
-      targets: ['Companies and offices', 'Municipalities', 'Construction companies and contractors', 'Real estate managers', 'Schools and institutions']
+      targetsTitle: 'Target Groups – Cleaning',
+      targets: ['Companies and offices', 'Municipalities and institutions', 'Construction companies and contractors', 'Real estate managers and HOAs', 'Schools and healthcare institutions']
     },
     contact: {
       title: 'Contact',
-      intro: 'Do you have questions about our services or want to discuss a collaboration? Contact us via the details below or the form.',
+      intro: 'Feel free to contact us for more information or a customized quote. TGT Diensten actively thinks along with you.',
       labels: {
         address: 'Address',
         phone: 'Phone',
         email: 'Email',
-        formTitle: 'Send us a message',
+        formTitle: 'Contact Form',
         name: 'Name',
         subject: 'Subject',
         message: 'Message',
@@ -259,8 +259,8 @@ export const initialTranslations = {
       }
     },
     footer: {
-      company: 'TGT Group',
-      desc: 'Professional services for government and businesses.',
+      company: 'TGT Diensten',
+      desc: 'Traffic & Cleaning under one organization. Professional services for companies, municipalities and organizations.',
       legalTitle: 'Legal',
       tradeNames: 'Trade Names',
       links: {
