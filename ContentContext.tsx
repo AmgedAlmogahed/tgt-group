@@ -40,9 +40,30 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
         const nlData = await fetchContent('nl');
         const enData = await fetchContent('en');
 
+        const patchData = (dbData: any, initial: any) => {
+          if (!dbData) return initial;
+          const patched = { ...dbData };
+          if (patched.contact && !patched.contact.info) {
+             patched.contact.info = initial.contact.info;
+          }
+          if (patched.trafficPage?.services) {
+             patched.trafficPage.services = patched.trafficPage.services.map((s: any, i: number) => ({
+               image: initial.trafficPage.services[i]?.image || '', 
+               ...s
+             }));
+          }
+          if (patched.cleaningPage?.services) {
+             patched.cleaningPage.services = patched.cleaningPage.services.map((s: any, i: number) => ({
+               image: initial.cleaningPage.services[i]?.image || '', 
+               ...s
+             }));
+          }
+          return patched;
+        };
+
         setFullContent({
-          nl: nlData || initialTranslations.nl,
-          en: enData || initialTranslations.en,
+          nl: patchData(nlData, initialTranslations.nl),
+          en: patchData(enData, initialTranslations.en),
         });
       } catch (error) {
         console.error('Error loading content:', error);
