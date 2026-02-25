@@ -351,9 +351,16 @@ const AppContent: React.FC = () => {
           <SectionTitle title={content.trafficPage.servicesTitle} />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {content.trafficPage.services.map((item, idx) => (
-              <div key={idx} className="bg-[#EEEEEE] p-6 border-t-4 border-[#11224E]">
-                <h4 className="font-bold text-[#11224E] mb-2">{item.title}</h4>
-                <p className="text-sm text-gray-700">{item.desc}</p>
+              <div key={idx} className="bg-[#EEEEEE] shadow-sm hover:shadow-md transition-shadow border-t-4 border-[#11224E] flex flex-col group overflow-hidden">
+                {item.image && (
+                  <div className="h-48 overflow-hidden">
+                     <img src={item.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                )}
+                <div className="p-6 flex-grow">
+                  <h4 className="font-bold text-[#11224E] mb-2">{item.title}</h4>
+                  <p className="text-sm text-gray-700">{item.desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -443,12 +450,20 @@ const AppContent: React.FC = () => {
       <div className="bg-white py-20">
         <SectionWrapper>
           <SectionTitle title={content.cleaningPage.servicesTitle} />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {content.cleaningPage.services.map((item, idx) => (
-              <div key={idx} className="flex items-start border-b border-gray-100 pb-4">
-                <div className="w-2 h-2 bg-[#CBD99B] rounded-full mt-2 mr-4 flex-shrink-0"></div>
-                <div>
-                  <h4 className="font-bold text-[#11224E]">{item.title}</h4>
+              <div key={idx} className="bg-white shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex flex-col group overflow-hidden rounded-sm">
+                {item.image && (
+                  <div className="h-48 overflow-hidden relative">
+                    <img src={item.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div className="absolute top-0 left-0 w-full h-1 bg-[#11224E]"></div>
+                  </div>
+                )}
+                <div className="p-6 flex-grow">
+                  <div className="flex items-center mb-3">
+                    <div className="w-2 h-2 bg-[#CBD99B] rounded-full mr-3 flex-shrink-0"></div>
+                    <h4 className="font-bold text-[#11224E]">{item.title}</h4>
+                  </div>
                   <p className="text-sm text-gray-600">{item.desc}</p>
                 </div>
               </div>

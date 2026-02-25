@@ -86,12 +86,12 @@ export const initialTranslations = {
       heroDesc: 'TGT Diensten – Verkeer is gespecialiseerd in het regelen, begeleiden en beheren van verkeersstromen bij infrastructurele werkzaamheden, evenementen en tijdelijke verkeerssituaties. Wij werken met gecertificeerde verkeersregelaars en conform de geldende wet- en regelgeving, waaronder de CROW-richtlijnen (CROW 96b). Onze focus ligt op veiligheid, efficiëntie en duidelijke communicatie op locatie.',
       servicesTitle: 'Diensten – Verkeer',
       services: [
-        { title: 'Gecertificeerde verkeersregelaars', desc: 'Professioneel opgeleide en gecertificeerde verkeersregelaars voor diverse verkeerssituaties.' },
-        { title: 'Tijdelijke verkeersmaatregelen (TVM)', desc: 'Plaatsing, onderhoud en verwijdering van tijdelijke verkeersmaatregelen en bebording.' },
-        { title: 'Verkeersplannen (CROW 96b)', desc: 'Opstellen van duidelijke en goedgekeurde verkeersplannen conform de geldende richtlijnen.' },
-        { title: 'Verkeersbegeleiding bij evenementen', desc: 'Veilige en overzichtelijke verkeersafwikkeling bij evenementen en openbare bijeenkomsten.' },
-        { title: 'Parkeer- en publieksbegeleiding', desc: 'Structuur en doorstroming van verkeer en bezoekersstromen op locatie.' },
-        { title: 'Nood- en spoedinzet (24/7)', desc: 'Snelle inzet bij calamiteiten en onverwachte verkeerssituaties.' }
+        { title: 'Gecertificeerde verkeersregelaars', desc: 'Professioneel opgeleide en gecertificeerde verkeersregelaars voor diverse verkeerssituaties.', image: 'https://images.unsplash.com/photo-1598226022830-e30018df91c5?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Tijdelijke verkeersmaatregelen (TVM)', desc: 'Plaatsing, onderhoud en verwijdering van tijdelijke verkeersmaatregelen en bebording.', image: 'https://images.unsplash.com/photo-1598226022830-e30018df91c5?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Verkeersplannen (CROW 96b)', desc: 'Opstellen van duidelijke en goedgekeurde verkeersplannen conform de geldende richtlijnen.', image: 'https://images.unsplash.com/photo-1598226022830-e30018df91c5?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Verkeersbegeleiding bij evenementen', desc: 'Veilige en overzichtelijke verkeersafwikkeling bij evenementen en openbare bijeenkomsten.', image: 'https://images.unsplash.com/photo-1598226022830-e30018df91c5?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Parkeer- en publieksbegeleiding', desc: 'Structuur en doorstroming van verkeer en bezoekersstromen op locatie.', image: 'https://images.unsplash.com/photo-1598226022830-e30018df91c5?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Nood- en spoedinzet (24/7)', desc: 'Snelle inzet bij calamiteiten en onverwachte verkeerssituaties.', image: 'https://images.unsplash.com/photo-1598226022830-e30018df91c5?q=80&w=800&auto=format&fit=crop' }
       ],
       complianceTitle: 'Compliance & Wetgeving',
       complianceText: '"TGT Diensten – Verkeer werkt volledig conform alle relevante wet- en regelgeving, waaronder CROW 96b, richtlijnen voor verkeersregelaars, en gemeentelijke en lokale voorschriften. Veiligheid en naleving staan altijd centraal."',
@@ -104,13 +104,13 @@ export const initialTranslations = {
       heroDesc: 'TGT Diensten – Schoonmaak levert professionele en betrouwbare schoonmaakdiensten aan bedrijven, instellingen en bouwprojecten in heel Nederland. Wij zorgen voor schone, hygiënische en representatieve omgevingen, volledig afgestemd op de wensen en eisen van onze opdrachtgevers.',
       servicesTitle: 'Diensten – Schoonmaak',
       services: [
-        { title: 'Kantoorschoonmaak', desc: 'Structurele schoonmaak van kantoren en werkplekken.' },
-        { title: 'Bedrijfsschoonmaak', desc: 'Schoonmaak van bedrijfspanden, logistieke ruimtes en faciliteiten.' },
-        { title: 'Bouw- en opleveringsschoonmaak', desc: 'Grondige reiniging na bouw- en renovatiewerkzaamheden.' },
-        { title: 'VvE-schoonmaak', desc: 'Schoonmaak van algemene ruimtes in wooncomplexen.' },
-        { title: 'Glasbewassing', desc: 'Professionele reiniging van ramen en gevelglas.' },
-        { title: 'Dieptereiniging', desc: 'Intensieve en specialistische reiniging van vloeren en sanitaire ruimtes.' },
-        { title: 'Spoed- en calamiteitenschoonmaak', desc: 'Snelle inzet bij calamiteiten en urgente situaties.' }
+        { title: 'Kantoorschoonmaak', desc: 'Structurele schoonmaak van kantoren en werkplekken.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Bedrijfsschoonmaak', desc: 'Schoonmaak van bedrijfspanden, logistieke ruimtes en faciliteiten.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Bouw- en opleveringsschoonmaak', desc: 'Grondige reiniging na bouw- en renovatiewerkzaamheden.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' },
+        { title: 'VvE-schoonmaak', desc: 'Schoonmaak van algemene ruimtes in wooncomplexen.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Glasbewassing', desc: 'Professionele reiniging van ramen en gevelglas.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Dieptereiniging', desc: 'Intensieve en specialistische reiniging van vloeren en sanitaire ruimtes.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Spoed- en calamiteitenschoonmaak', desc: 'Snelle inzet bij calamiteiten en urgente situaties.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' }
       ],
       galleryTitle: 'Werk in de Praktijk',
       targetsTitle: 'Doelgroepen – Schoonmaak',
@@ -233,12 +233,12 @@ export const initialTranslations = {
       heroDesc: 'TGT Diensten – Traffic specializes in regulating, guiding and managing traffic flows during infrastructural works, events and temporary traffic situations. We work with certified traffic controllers and in accordance with applicable laws and regulations, including the CROW guidelines (CROW 96b). Our focus is on safety, efficiency and clear communication on location.',
       servicesTitle: 'Traffic Services',
       services: [
-        { title: 'Certified traffic controllers', desc: 'Professionally trained and certified traffic controllers for various traffic situations.' },
-        { title: 'Temporary traffic measures (TVM)', desc: 'Placement, maintenance and removal of temporary traffic measures and signage.' },
-        { title: 'Traffic plans (CROW 96b)', desc: 'Preparation of clear and approved traffic plans in accordance with applicable guidelines.' },
-        { title: 'Traffic guidance at events', desc: 'Safe and orderly traffic flow at events and public gatherings.' },
-        { title: 'Parking and crowd management', desc: 'Structure and flow of traffic and visitor flows on location.' },
-        { title: 'Emergency deployment (24/7)', desc: 'Rapid deployment in case of calamities and unexpected traffic situations.' }
+        { title: 'Certified traffic controllers', desc: 'Professionally trained and certified traffic controllers for various traffic situations.', image: 'https://images.unsplash.com/photo-1598226022830-e30018df91c5?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Temporary traffic measures (TVM)', desc: 'Placement, maintenance and removal of temporary traffic measures and signage.', image: 'https://images.unsplash.com/photo-1598226022830-e30018df91c5?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Traffic plans (CROW 96b)', desc: 'Preparation of clear and approved traffic plans in accordance with applicable guidelines.', image: 'https://images.unsplash.com/photo-1598226022830-e30018df91c5?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Traffic guidance at events', desc: 'Safe and orderly traffic flow at events and public gatherings.', image: 'https://images.unsplash.com/photo-1598226022830-e30018df91c5?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Parking and crowd management', desc: 'Structure and flow of traffic and visitor flows on location.', image: 'https://images.unsplash.com/photo-1598226022830-e30018df91c5?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Emergency deployment (24/7)', desc: 'Rapid deployment in case of calamities and unexpected traffic situations.', image: 'https://images.unsplash.com/photo-1598226022830-e30018df91c5?q=80&w=800&auto=format&fit=crop' }
       ],
       complianceTitle: 'Compliance & Legislation',
       complianceText: '"TGT Diensten – Traffic works fully in accordance with all relevant laws and regulations, including CROW 96b, guidelines for traffic controllers, and municipal and local regulations. Safety and compliance are always central."',
@@ -251,13 +251,13 @@ export const initialTranslations = {
       heroDesc: 'TGT Diensten – Cleaning provides professional and reliable cleaning services to companies, institutions and construction projects throughout the Netherlands. We ensure clean, hygienic and representative environments, fully tailored to the wishes and requirements of our clients.',
       servicesTitle: 'Cleaning Services',
       services: [
-        { title: 'Office cleaning', desc: 'Structural cleaning of offices and workplaces.' },
-        { title: 'Industrial cleaning', desc: 'Cleaning of business premises, logistics spaces and facilities.' },
-        { title: 'Construction & delivery cleaning', desc: 'Thorough cleaning after construction and renovation work.' },
-        { title: 'HOA (VvE) cleaning', desc: 'Cleaning of common areas in residential complexes.' },
-        { title: 'Window cleaning', desc: 'Professional cleaning of windows and facade glass.' },
-        { title: 'Deep cleaning', desc: 'Intensive and specialized cleaning of floors and sanitary areas.' },
-        { title: 'Emergency cleaning', desc: 'Rapid deployment in case of calamities and urgent situations.' }
+        { title: 'Office cleaning', desc: 'Structural cleaning of offices and workplaces.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Industrial cleaning', desc: 'Cleaning of business premises, logistics spaces and facilities.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Construction & delivery cleaning', desc: 'Thorough cleaning after construction and renovation work.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' },
+        { title: 'HOA (VvE) cleaning', desc: 'Cleaning of common areas in residential complexes.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Window cleaning', desc: 'Professional cleaning of windows and facade glass.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Deep cleaning', desc: 'Intensive and specialized cleaning of floors and sanitary areas.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' },
+        { title: 'Emergency cleaning', desc: 'Rapid deployment in case of calamities and urgent situations.', image: 'https://images.unsplash.com/photo-1581578731117-10d52143b1e8?q=80&w=800&auto=format&fit=crop' }
       ],
       galleryTitle: 'Work in Practice',
       targetsTitle: 'Target Groups – Cleaning',

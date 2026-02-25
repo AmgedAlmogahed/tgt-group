@@ -647,8 +647,13 @@ export const AdminPanel: React.FC<{ setPage: (p: PageId) => void }> = ({ setPage
       <InputField label="Services Section Title" value={content.trafficPage.servicesTitle} onChange={(v) => updateContent(lang, 'trafficPage', 'servicesTitle', v)} />
 
       <h3 className="text-lg font-bold text-[#11224E] mb-4 mt-6">Services</h3>
-      {content.trafficPage.services.map((service, idx) => (
+      {content.trafficPage.services.map((service: any, idx) => (
         <ArrayItemCard key={idx} index={idx} onRemove={() => removeArrayItem(lang, 'trafficPage', 'services', idx)}>
+          <ImageUploadField
+            label="Service Image"
+            value={service.image || ''}
+            onChange={(v) => updateArrayItem(lang, 'trafficPage', 'services', idx, { ...service, image: v })}
+          />
           <InputField
             label="Title"
             value={service.title}
@@ -661,7 +666,7 @@ export const AdminPanel: React.FC<{ setPage: (p: PageId) => void }> = ({ setPage
           />
         </ArrayItemCard>
       ))}
-      <AddButton onClick={() => addArrayItem(lang, 'trafficPage', 'services', { title: 'New Service', desc: 'Description' })} label="Add Service" />
+      <AddButton onClick={() => addArrayItem(lang, 'trafficPage', 'services', { title: 'New Service', desc: 'Description', image: '' })} label="Add Service" />
 
       <h3 className="text-lg font-bold text-[#11224E] mb-4 mt-8">Compliance Section</h3>
       <InputField label="Compliance Title" value={content.trafficPage.complianceTitle} onChange={(v) => updateContent(lang, 'trafficPage', 'complianceTitle', v)} />
@@ -696,8 +701,13 @@ export const AdminPanel: React.FC<{ setPage: (p: PageId) => void }> = ({ setPage
       <InputField label="Services Section Title" value={content.cleaningPage.servicesTitle} onChange={(v) => updateContent(lang, 'cleaningPage', 'servicesTitle', v)} />
 
       <h3 className="text-lg font-bold text-[#11224E] mb-4 mt-6">Services</h3>
-      {content.cleaningPage.services.map((service, idx) => (
+      {content.cleaningPage.services.map((service: any, idx) => (
         <ArrayItemCard key={idx} index={idx} onRemove={() => removeArrayItem(lang, 'cleaningPage', 'services', idx)}>
+          <ImageUploadField
+            label="Service Image"
+            value={service.image || ''}
+            onChange={(v) => updateArrayItem(lang, 'cleaningPage', 'services', idx, { ...service, image: v })}
+          />
           <InputField
             label="Title"
             value={service.title}
@@ -710,7 +720,7 @@ export const AdminPanel: React.FC<{ setPage: (p: PageId) => void }> = ({ setPage
           />
         </ArrayItemCard>
       ))}
-      <AddButton onClick={() => addArrayItem(lang, 'cleaningPage', 'services', { title: 'New Service', desc: 'Description' })} label="Add Service" />
+      <AddButton onClick={() => addArrayItem(lang, 'cleaningPage', 'services', { title: 'New Service', desc: 'Description', image: '' })} label="Add Service" />
 
       <h3 className="text-lg font-bold text-[#11224E] mb-4 mt-8">Gallery & Targets</h3>
       <InputField label="Gallery Title" value={content.cleaningPage.galleryTitle} onChange={(v) => updateContent(lang, 'cleaningPage', 'galleryTitle', v)} />
