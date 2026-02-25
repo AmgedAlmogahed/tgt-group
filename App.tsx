@@ -531,21 +531,24 @@ const AppContent: React.FC = () => {
                     <MapPin className="text-[#F87B1B] mt-1 mr-4" size={24} />
                     <div>
                       <h4 className="font-bold text-white uppercase tracking-wider">{content.contact.labels.address}</h4>
-                      <p className="text-gray-300">Industrieweg 101<br />1234 AB, Stad</p>
+                      <p className="text-gray-300">
+                        {content.contact.info.addressLine1}
+                        {content.contact.info.addressLine2 && <><br />{content.contact.info.addressLine2}</>}
+                      </p>
                     </div>
                   </div>
                   <div className="flex items-start">
                     <Phone className="text-[#F87B1B] mt-1 mr-4" size={24} />
                     <div>
                       <h4 className="font-bold text-white uppercase tracking-wider">{content.contact.labels.phone}</h4>
-                      <p className="text-gray-300">+3168606118</p>
+                      <p className="text-gray-300">{content.contact.info.phone}</p>
                     </div>
                   </div>
                   <div className="flex items-start">
                     <Mail className="text-[#F87B1B] mt-1 mr-4" size={24} />
                     <div>
                       <h4 className="font-bold text-white uppercase tracking-wider">{content.contact.labels.email}</h4>
-                      <p className="text-gray-300">info@tgt-diensten.nl</p>
+                      <p className="text-gray-300">{content.contact.info.email}</p>
                     </div>
                   </div>
                 </div>

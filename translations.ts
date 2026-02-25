@@ -133,6 +133,14 @@ export const initialTranslations = {
           collab: 'Samenwerkingsverzoek',
           general: 'Algemene vraag'
         }
+      },
+      info: {
+        addressLine1: 'Industrieweg 101',
+        addressLine2: '1234 AB, Stad',
+        phone: '+3168606118',
+        email: 'info@tgt-diensten.nl',
+        kvk: '12345678',
+        btw: 'NL87654321B01'
       }
     },
     footer: {
@@ -280,6 +288,14 @@ export const initialTranslations = {
           collab: 'Collaboration request',
           general: 'General question'
         }
+      },
+      info: {
+        addressLine1: 'Industrieweg 101',
+        addressLine2: '1234 AB, Stad',
+        phone: '+3168606118',
+        email: 'info@tgt-diensten.nl',
+        kvk: '12345678',
+        btw: 'NL87654321B01'
       }
     },
     footer: {

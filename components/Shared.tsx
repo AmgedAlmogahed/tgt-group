@@ -225,8 +225,8 @@ export const Footer: React.FC<FooterProps> = ({ setPage }) => {
           <h3 className="text-white text-lg font-bold uppercase tracking-wider mb-2">{t.company}</h3>
           <p className="mb-2">{t.desc}</p>
           <div className="mt-6 space-y-2 text-sm">
-            <div className="flex items-center"><FileText size={16} className="mr-2 text-[#F87B1B]" /> KvK: 12345678</div>
-            <div className="flex items-center"><FileText size={16} className="mr-2 text-[#F87B1B]" /> BTW: NL87654321B01</div>
+            <div className="flex items-center"><FileText size={16} className="mr-2 text-[#F87B1B]" /> KvK: {content.contact.info.kvk}</div>
+            <div className="flex items-center"><FileText size={16} className="mr-2 text-[#F87B1B]" /> BTW: {content.contact.info.btw}</div>
           </div>
         </div>
 

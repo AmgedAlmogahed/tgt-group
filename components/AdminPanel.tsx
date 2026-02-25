@@ -749,6 +749,14 @@ export const AdminPanel: React.FC<{ setPage: (p: PageId) => void }> = ({ setPage
       <InputField label="Section Title" value={content.contact.title} onChange={(v) => updateContent(lang, 'contact', 'title', v)} />
       <InputField label="Intro Text" value={content.contact.intro} onChange={(v) => updateContent(lang, 'contact', 'intro', v)} type="textarea" />
 
+      <h3 className="text-lg font-bold text-[#11224E] mb-4 mt-6">Company Information</h3>
+      <InputField label="Address Line 1" value={content.contact.info.addressLine1} onChange={(v) => updateNestedContent(lang, 'contact', 'info', 'addressLine1', v)} />
+      <InputField label="Address Line 2" value={content.contact.info.addressLine2} onChange={(v) => updateNestedContent(lang, 'contact', 'info', 'addressLine2', v)} />
+      <InputField label="Phone" value={content.contact.info.phone} onChange={(v) => updateNestedContent(lang, 'contact', 'info', 'phone', v)} />
+      <InputField label="Email" value={content.contact.info.email} onChange={(v) => updateNestedContent(lang, 'contact', 'info', 'email', v)} />
+      <InputField label="KvK Number" value={content.contact.info.kvk} onChange={(v) => updateNestedContent(lang, 'contact', 'info', 'kvk', v)} />
+      <InputField label="BTW Number" value={content.contact.info.btw} onChange={(v) => updateNestedContent(lang, 'contact', 'info', 'btw', v)} />
+
       <h3 className="text-lg font-bold text-[#11224E] mb-4 mt-6">Form Labels</h3>
       <InputField label="Address Label" value={content.contact.labels.address} onChange={(v) => updateNestedContent(lang, 'contact', 'labels', 'address', v)} />
       <InputField label="Phone Label" value={content.contact.labels.phone} onChange={(v) => updateNestedContent(lang, 'contact', 'labels', 'phone', v)} />
